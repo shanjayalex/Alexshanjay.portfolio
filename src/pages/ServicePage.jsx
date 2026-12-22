@@ -211,7 +211,7 @@ export default function ServicePage({ page }) {
                 <Heading kicker="How it works" id="how-h">
                   From brief to final file
                 </Heading>
-                <ol className="grid gap-6 md:grid-cols-5">
+                <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {process.map((step, i) => (
                     <li key={step.title} className="border-t-2 border-ink pt-4">
                       <span className="mono-label">Step {String(i + 1).padStart(2, "0")}</span>

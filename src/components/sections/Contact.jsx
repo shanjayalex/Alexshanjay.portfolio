@@ -53,7 +53,7 @@ export default function Contact() {
   const title = copy.lines.join("\n");
 
   return (
-    <section id="contact" className="relative px-[var(--gutter)] pb-24 pt-24 md:pb-32 md:pt-32">
+    <section id="contact" className="relative px-[var(--gutter)] pb-20 pt-16 md:pb-24 md:pt-24">
       <div className="mx-auto max-w-[1600px]">
         <MetaRow left={copy.meta[0]} right={copy.meta[1]} />
 
@@ -63,7 +63,7 @@ export default function Contact() {
           <ScriptWord className="absolute bottom-[-0.32em] right-[2%] z-10 -rotate-8 text-[0.62em]">{copy.script}</ScriptWord>
         </div>
 
-        <div className="mt-16 flex items-center gap-4 md:mt-20">
+        <div className="mt-12 flex items-center gap-4 md:mt-14">
           <span className="relative shrink-0">
             <img src={profile.photoAvatar} alt={profile.photoAlt} width="56" height="56" loading="lazy" decoding="async" className="h-14 w-14 rounded-full border border-ink/15 object-cover" />
             <span className="live-dot absolute bottom-0 right-0" aria-hidden="true" />

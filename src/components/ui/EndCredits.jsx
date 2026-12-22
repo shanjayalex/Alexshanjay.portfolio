@@ -19,7 +19,7 @@ export default function EndCredits() {
   });
 
   return (
-    <section ref={ref} aria-label="Credits" className="mx-auto max-w-[900px] overflow-hidden py-16 md:py-24">
+    <section ref={ref} aria-label="Credits" className="mx-auto max-w-[900px] overflow-hidden py-12 md:py-16">
       <div data-roll>
         <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-x-6 gap-y-4 md:gap-x-10">
           {credits.rows.map((row) => (
@@ -29,7 +29,7 @@ export default function EndCredits() {
             </div>
           ))}
         </dl>
-        <div className="mt-16 text-center">
+        <div className="mt-10 text-center">
           <p className="mono-label !text-paper-2">
             <b className="font-bold">{credits.end}</b>
           </p>

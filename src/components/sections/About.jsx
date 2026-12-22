@@ -1,8 +1,7 @@
 import { useRef } from "react";
-import { profile, sections, site, skills, tools } from "../../data/content";
+import { profile, sections, site, tools } from "../../data/content";
 import { useGsap } from "../../hooks/useGsap";
 import { gsap, MOTION, SplitText, WIDE_MOTION } from "../../lib/gsap";
-import GradeSlider from "../ui/GradeSlider";
 import Marquee from "../ui/Marquee";
 import SectionHeader from "../ui/SectionHeader";
 
@@ -51,14 +50,6 @@ export default function About() {
           }),
       });
 
-      el.querySelectorAll("[data-skill]").forEach((row) => {
-        gsap.fromTo(
-          row.querySelector("[data-bar]"),
-          { scaleX: 0 },
-          { scaleX: 1, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: row, start: "top 90%", once: true } },
-        );
-      });
-
       gsap.fromTo(
         "[data-polaroid]",
         { y: 80, rotate: 4 },
@@ -88,7 +79,7 @@ export default function About() {
   });
 
   return (
-    <section ref={ref} id="about" className="relative py-24 md:py-32">
+    <section ref={ref} id="about" className="relative py-16 md:py-24">
       <div className="mx-auto max-w-[1600px] px-[var(--gutter)]">
         <SectionHeader {...sections.about} />
 
@@ -107,30 +98,11 @@ export default function About() {
               <strong className="font-bold text-ink">{site.summary}</strong> {site.summaryMore}
             </p>
 
-            <ul className="mt-12 space-y-6" aria-label="Skills">
-              {skills.map((skill) => (
-                <li key={skill.label} data-skill>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="card-title text-[clamp(1.25rem,2vw,1.75rem)]">{skill.label}</span>
-                    <span className="mono-label text-ink">{skill.value}%</span>
-                  </div>
-                  <div className="relative mt-2 h-px bg-ink/15" role="meter" aria-valuenow={skill.value} aria-valuemin={0} aria-valuemax={100} aria-label={skill.label}>
-                    <span
-                      data-bar
-                      className="absolute left-0 top-[-1px] h-[3px] origin-left rounded-full bg-orange"
-                      style={{ width: `${skill.value}%` }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <GradeSlider />
           </div>
         </div>
       </div>
 
-      <div className="mt-20 md:mt-28">
+      <div className="mt-14 md:mt-20">
         <p className="mono-label mb-3 px-[var(--gutter)]">
           <b className="font-bold">Toolkit</b> · scroll faster, it speeds up
         </p>

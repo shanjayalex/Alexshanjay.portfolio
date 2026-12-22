@@ -3,7 +3,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { sections, seoPages, services } from "../../data/content";
 import { PLANS, PRICES, usd } from "../../data/pricing.ts";
 import { useStaggerIn } from "../../hooks/useStaggerIn";
-import SectionHeader from "../ui/SectionHeader";
+import MetaRow from "../ui/MetaRow";
 import Tray from "../ui/Tray";
 
 export default function Services() {
@@ -11,14 +11,17 @@ export default function Services() {
   useStaggerIn(ref);
 
   return (
-    <section ref={ref} id="services" className="relative px-[var(--gutter)] py-24 md:py-32" aria-labelledby="services-h">
+    <section ref={ref} id="services" className="relative px-[var(--gutter)] py-16 md:py-24" aria-labelledby="services-h">
       <div className="mx-auto max-w-[1600px]">
-        <SectionHeader {...sections.services} id="services-h" />
+        <MetaRow left={sections.services.meta[0]} right={sections.services.meta[1]} />
+        <h2 id="services-h" className="card-title mt-8 text-[clamp(2rem,4.6vw,3.8rem)] md:mt-10">
+          What I edit
+        </h2>
 
-        <Tray className="mt-10 md:mt-14">
+        <Tray className="mt-8 md:mt-10">
           <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
             {services.map((service, i) => (
-              <li key={service.title} data-card className="paper-card flex min-h-[220px] flex-col justify-between p-6 md:p-8">
+              <li key={service.title} data-card className="paper-card flex flex-col justify-between gap-6 p-5 md:p-7">
                 <span className="mono-label">
                   Service # <b className="font-bold text-ink">{String(i + 1).padStart(2, "0")}</b>
                 </span>
@@ -29,7 +32,7 @@ export default function Services() {
               </li>
             ))}
 
-            <li data-card className="paper-card flex min-h-[220px] flex-col justify-between !border-orange-deep/30 !bg-orange p-6 text-ink sm:col-span-2 md:p-8 lg:col-span-3">
+            <li data-card className="paper-card flex flex-col justify-between gap-4 !border-orange-deep/30 !bg-orange p-6 text-ink sm:col-span-2 md:p-8 lg:col-span-3">
               <span className="mono-label text-ink">
                 <b className="font-bold">Prices</b> · USD
               </span>

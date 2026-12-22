@@ -11,6 +11,8 @@ import Hero from "./components/sections/Hero";
 import CreditsBand from "./components/ui/CreditsBand";
 import Work from "./components/sections/Work";
 import Plans from "./components/sections/Plans";
+import HowItWorks from "./components/sections/HowItWorks";
+import Reviews from "./components/sections/Reviews";
 import Services from "./components/sections/Services";
 import About from "./components/sections/About";
 import Journey from "./components/sections/Journey";
@@ -49,7 +51,9 @@ export default function App() {
           <CreditsBand />
           <Work />
           <Plans />
+          <HowItWorks />
           <Services />
+          <Reviews />
           <About />
           <Journey />
           <Faq />

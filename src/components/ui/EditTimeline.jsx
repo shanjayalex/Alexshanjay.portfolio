@@ -8,9 +8,10 @@ import { scrollToTarget } from "../../lib/scroll";
 const CLIPS = [
   { id: "work", label: "Work" },
   { id: "plans", label: "Plans" },
+  { id: "process", label: "How it works" },
   { id: "services", label: "Services" },
   { id: "about", label: "About" },
-  { id: "journey", label: "Journey" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 const FPS = 24;

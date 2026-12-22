@@ -79,8 +79,10 @@ export const socials = [
 export const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Plans", href: "#plans" },
+  { label: "How it works", href: "#process" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -92,7 +94,8 @@ export const sections = {
   about: { meta: ["The Editor", "Since 2023"], ghost: "Built with Heart", script: "hello", title: "About", tag: "Skills & Tools" },
   journey: { meta: ["Experience", "Education"], ghost: "Step by step", script: "path", title: "Journey", tag: "2022 — 2026" },
   services: { meta: ["What I do", "Prices in USD"], ghost: "Built with Heart", script: "offer", title: "Services", tag: "Edit · Motion · Design" },
-  faq: { meta: ["Questions", "Answers"], ghost: "Good to know", script: "asked", title: "FAQ", tag: "Before you book" },
+  process: { meta: ["How it works", "4 steps"], title: "From footage to final files" },
+  faq: { meta: ["Questions", "Answers"], title: "FAQ", tag: "Before you book" },
   contact: { meta: ["Hire Me", "Open for work"], ghost: "Edited with Heart", script: "together", lines: ["Let's make", "something"] },
 };
 
@@ -332,15 +335,6 @@ export const designs = [
   },
 ];
 
-export const skills = [
-  { label: "Video Editing", value: 95 },
-  { label: "Visual Storytelling", value: 92 },
-  { label: "Motion Graphics", value: 90 },
-  { label: "Graphic Design", value: 88 },
-  { label: "Visual Effects", value: 85 },
-  { label: "Illustration", value: 80 },
-];
-
 // Grouped toolkit, rendered as labelled marquee rows in About.
 export const tools = [
   { group: "Video & motion", items: ["Premiere Pro", "After Effects", "DaVinci Resolve"] },
@@ -351,17 +345,6 @@ export const tools = [
 
 // Credits band under the hero. `profile.now.org` gets the NOW pill.
 export const clients = ["The Coconut Island UK", "Chroma Global", "Venom X Technology"];
-
-// Before/after wipe in About. [EDIT] export a LOG still and its graded
-// version from a real project into /public/images and set both paths.
-// Until then the graded side uses `fallbackId`'s YouTube thumbnail and
-// the LOG side is simulated with a flat, desaturated filter.
-export const grade = {
-  log: null, // "/images/grade-log.webp"
-  final: null, // "/images/grade-final.webp"
-  fallbackId: "mU3a-WvqPUw",
-  caption: "Nallur — Cinematic Reel",
-};
 
 // Newest first. `current: true` gets the NOW stamp.
 export const journey = [
@@ -394,9 +377,7 @@ export const journey = [
     kind: "Experience",
     text: "Social posts, banners and campaign assets with a consistent visual identity.",
   },
-  { year: "2024–26", role: "HND in Software Engineering", org: "ESOFT Metro Campus", kind: "Education" },
-  { year: "2023–24", role: "Diploma in Information Technology", org: "ESOFT Metro Campus", kind: "Education" },
-  { year: "2022–23", role: "G.C.E. Ordinary Level", org: "Manipay Hindu College", kind: "Education" },
+  { year: "2022–26", role: "HND in Software Engineering", org: "ESOFT Metro Campus", kind: "Education", text: "Before that: Diploma in Information Technology (ESOFT, 2023–24) and G.C.E. Ordinary Level (Manipay Hindu College, 2022–23)." },
 ];
 
 export const services = [
@@ -419,32 +400,46 @@ export const packages = [
 ];
 
 // Shown in the FAQ section and mirrored into FAQPage JSON-LD — keep them identical.
+// Written for clients abroad. Short, plain English.
 export const faq = [
   {
-    q: "Who is Alex Shanjay?",
-    a: "Alex Shanjay is a video editor and graphic designer from Jaffna, Sri Lanka, now based in Colombo. He is a Video Editor at The Coconut Island UK and specialises in cinematic edits, Shorts and Reels, motion graphics, colour grading and social-media design.",
-  },
-  {
-    q: "Who is a good video editor in Jaffna?",
-    a: "Alex Shanjay is a Jaffna-based video editor who creates Reels, Shorts, cinematic edits and colour-graded content for businesses and creators, with shoots available islandwide in Sri Lanka.",
-  },
-  {
-    q: "How much does video editing cost?",
-    a: "Reels and Shorts start at $35 (clean edit) or $60 (premium edit). YouTube videos start at $150 and ads at $90. Monthly plans start at $199. I can quote in your currency.",
-  },
-  {
-    q: "Does Alex Shanjay work with clients outside Jaffna?",
-    a: "Yes. Video editing and design work is done remotely for clients anywhere, and shoots are available islandwide in Sri Lanka. Travel charges may apply outside the local area.",
+    q: "How much does it cost?",
+    a: "Reels and Shorts start at $35 (clean edit) or $60 (premium edit). YouTube videos start at $150 and ads at $90. Monthly plans start at $199. Build your own plan above to see the price straight away. I can quote in your currency.",
   },
   {
     q: "How long does delivery take?",
-    a: "Edited photos are delivered in 3–5 working days and Reels in 5–7 working days. Express delivery is available for an extra 25–40%.",
+    a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more.",
   },
   {
-    q: "How do I hire Alex Shanjay?",
-    a: "Send your brief, deadline and budget on WhatsApp at +94 76 401 5423 or by email to shanjayalex09@gmail.com. A 50% advance confirms a booking.",
+    q: "How many revisions do I get?",
+    a: "2 revision rounds are included with every video. After that, each extra round is $15 per video.",
+  },
+  {
+    q: "What if I don't like the first cut?",
+    a: "Tell me what to change. Your 2 revision rounds are there for this. I fix the cut until it matches your brief.",
+  },
+  {
+    q: "How do I send my files?",
+    a: "Share a link from Google Drive, Dropbox or WeTransfer. Raw footage is fine. Add any logos, music or reference videos you like.",
+  },
+  {
+    q: "How do I pay?",
+    a: "A 50% advance confirms the booking. I send the payment details with your quote.",
+  },
+  {
+    q: "Can I change or stop a monthly plan?",
+    a: "Plans run for at least 3 months. After that, you can change or stop any time with notice before the next month.",
+  },
+  {
+    q: "Who is Alex Shanjay?",
+    a: "Alex Shanjay is a video editor from Sri Lanka. He is a Video Editor at The Coconut Island UK and edits talking-head videos, Reels, YouTube videos and ads for creators and brands worldwide.",
   },
 ];
+
+// Client reviews. [EDIT] Add only real reviews you have permission to use:
+//   { quote: "…", name: "Jane Doe", role: "YouTuber, 120k subscribers", link: "https://…" }
+// The Reviews section stays hidden while this list is empty.
+export const reviews = [];
 
 // Footer end-credits roll.
 export const credits = {
@@ -476,11 +471,10 @@ export const slate = [
 
 // How a project runs — shown on every landing page.
 export const process = [
-  { title: "Brief", text: "Send the footage or the idea, your deadline and budget on WhatsApp or email. You get a clear quote and timeline." },
-  { title: "Advance", text: "A 50% advance confirms the booking and reserves the edit (or shoot) slot." },
-  { title: "First cut", text: "You receive a first cut with the hook, pacing, captions, music and colour in place." },
-  { title: "Revisions", text: "Two rounds of reasonable revisions per video are included." },
-  { title: "Delivery", text: "Final files in the right format for each platform — 9:16, 1:1, 16:9 — ready to post." },
+  { title: "Send footage and brief", text: "Share your footage and tell me what you need, by WhatsApp, email or the plan builder. You get a clear price and date." },
+  { title: "Confirm with a 50% advance", text: "A 50% advance books your slot and I start editing." },
+  { title: "First cut", text: "You get a first cut with pacing, captions, music and colour in place." },
+  { title: "2 revision rounds, final files", text: "Ask for changes in 2 rounds. Then you get final files, ready to post in every format you need." },
 ];
 
 export const seoPages = [
