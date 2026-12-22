@@ -10,6 +10,7 @@ import Nav from "./components/sections/Nav";
 import Hero from "./components/sections/Hero";
 import CreditsBand from "./components/ui/CreditsBand";
 import Work from "./components/sections/Work";
+import Plans from "./components/sections/Plans";
 import Services from "./components/sections/Services";
 import About from "./components/sections/About";
 import Journey from "./components/sections/Journey";
@@ -47,6 +48,7 @@ export default function App() {
           <Hero />
           <CreditsBand />
           <Work />
+          <Plans />
           <Services />
           <About />
           <Journey />

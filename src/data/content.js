@@ -53,6 +53,21 @@ export const profile = {
   timezone: "Asia/Colombo",
 };
 
+// ─── Working with clients abroad ──────────────────────────────
+// [EDIT] Fill these in. Anything left empty stays off the site.
+export const remote = {
+  // Email form for the plan builder. Free plans are fine:
+  //   Web3Forms: get an access key at web3forms.com (sent to the email you sign up with)
+  //   Formspree: create a form at formspree.io and paste its id (the part after /f/)
+  form: { service: "web3forms", key: "" },
+  // Payment methods you accept from abroad, e.g. ["Wise", "Payoneer", "Bank transfer"]
+  payments: [],
+  // Hours you reply, in Sri Lanka time (24 h), e.g. { from: "09:00", to: "21:00", days: "Mon–Sat" }
+  replyHours: null,
+  // How clients can send footage (shown in "Working from another country").
+  fileTransfer: ["Google Drive", "Dropbox", "WeTransfer"],
+};
+
 // `href: null` hides the link until it's filled in.
 export const socials = [
   { label: "Instagram", handle: "@shanjay.visuals", href: "https://www.instagram.com/shanjay.visuals" },
@@ -63,6 +78,7 @@ export const socials = [
 
 export const navLinks = [
   { label: "Work", href: "#work" },
+  { label: "Plans", href: "#plans" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -71,6 +87,7 @@ export const navLinks = [
 // Words used by the recurring typographic header on each section.
 export const sections = {
   hero: { meta: ["Built to Inspire", "Updated 2026"], ghost: "Edited with Heart", script: "refine", title: "Portfolio", tag: "Video & Design" },
+  plans: { meta: ["Monthly plans", "Prices in USD"], ghost: "Built with Heart", script: "pick", title: "Plans", tag: "Or build your own" },
   work: { meta: ["Selected work", "2023 — 2026"], ghost: "Edited with Heart", script: "motion", title: "Work", tag: "Pick what you need" },
   about: { meta: ["The Editor", "Since 2023"], ghost: "Built with Heart", script: "hello", title: "About", tag: "Skills & Tools" },
   journey: { meta: ["Experience", "Education"], ghost: "Step by step", script: "path", title: "Journey", tag: "2022 — 2026" },

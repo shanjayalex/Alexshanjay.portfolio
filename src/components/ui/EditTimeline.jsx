@@ -7,6 +7,7 @@ import { scrollToTarget } from "../../lib/scroll";
 // sections in between (Services, FAQ) belong to the clip before them.
 const CLIPS = [
   { id: "work", label: "Work" },
+  { id: "plans", label: "Plans" },
   { id: "services", label: "Services" },
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
@@ -109,6 +110,7 @@ export default function EditTimeline() {
       aria-label="Page timeline"
       aria-hidden={hidden || undefined}
       inert={hidden || undefined}
+      data-timeline
       className={`fixed inset-x-0 bottom-0 z-[70] hidden h-11 border-t border-ink/15 bg-paper-2/95 backdrop-blur-sm transition-[transform,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] lg:flex ${
         hidden ? "translate-y-full opacity-0" : ""
       }`}

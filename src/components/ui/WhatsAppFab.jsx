@@ -28,6 +28,7 @@ export default function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
+      data-fab
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
       className={`fixed bottom-5 right-5 z-[80] grid h-14 w-14 place-items-center rounded-full bg-orange text-ink shadow-[0_14px_30px_-10px_rgb(0_0_0/0.5)] transition-[background-color,transform,opacity] duration-300 hover:scale-105 hover:bg-orange-deep md:bottom-8 md:right-8 lg:bottom-[76px] ${

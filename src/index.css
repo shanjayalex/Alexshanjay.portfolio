@@ -511,6 +511,12 @@ a {
   }
 }
 
+/* While the plan builder is open its total takes the bottom of the screen. */
+html[data-builder="open"] [data-timeline],
+html[data-builder="open"] [data-fab] {
+  display: none !important;
+}
+
 /* Filter chips: one swipeable row on phones. */
 @media (max-width: 767px) {
   .swipe-chips {
