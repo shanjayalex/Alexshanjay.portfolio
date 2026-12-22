@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { rates, sections, seoPages, services } from "../../data/content";
+import { sections, seoPages, services } from "../../data/content";
+import { PLANS, PRICES, usd } from "../../data/pricing.ts";
 import { useStaggerIn } from "../../hooks/useStaggerIn";
 import SectionHeader from "../ui/SectionHeader";
 import Tray from "../ui/Tray";
@@ -30,14 +31,17 @@ export default function Services() {
 
             <li data-card className="paper-card flex min-h-[220px] flex-col justify-between !border-orange-deep/30 !bg-orange p-6 text-ink sm:col-span-2 md:p-8 lg:col-span-3">
               <span className="mono-label text-ink">
-                <b className="font-bold">Rates</b> · LKR
+                <b className="font-bold">Prices</b> · USD
               </span>
               <div>
                 <p className="card-title text-[clamp(1.4rem,2.2vw,2rem)]">
-                  Reel editing from <span className="whitespace-nowrap">{rates.reelFrom}.</span>
+                  Reels from {usd(PRICES.shortClean)} · YouTube from {usd(PRICES.youtube)} · Ads from {usd(PRICES.ad)}
                 </p>
                 <p className="mt-2 font-semibold">
-                  Shoot + edit content packages from {rates.packagesFrom} ({rates.packagesNote}).
+                  Monthly plans from {usd(PLANS[0].price)}. I can quote in your currency.{" "}
+                  <a href="#plans" className="underline decoration-2 underline-offset-4">
+                    See the plans
+                  </a>
                 </p>
               </div>
             </li>

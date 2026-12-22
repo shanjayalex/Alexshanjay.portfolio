@@ -2,6 +2,7 @@
 // pages). Used by vite.config.js (dev) and scripts/prerender.js (build).
 import { faq, hero, profile, seoPages, shorts, site, socials, videos } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
+import { CURRENCY, PLANS, PRICE_LIST, PRICES } from "../data/pricing.ts";
 
 const absolute = (path) => new URL(path, site.url).href;
 const id = (hash) => absolute(`/#${hash}`);
@@ -34,6 +35,23 @@ function videoObject(v) {
     url: watchUrl(v.id, v.vertical),
     creator: { "@id": id("person") },
   };
+}
+
+// USD offers from pricing.ts — the same numbers shown on the page.
+function usdOffers(keys = PRICE_LIST.map((r) => r.key), planId = null) {
+  const items = keys.map((key) => PRICE_LIST.find((r) => r.key === key)).filter(Boolean);
+  const plans = planId === "all" ? PLANS.filter((p) => p.price) : PLANS.filter((p) => p.id === planId);
+  return [
+    ...plans.map((p) => ({
+      "@type": "Offer",
+      name: `${p.name} monthly plan`,
+      description: p.items.join(", "),
+      price: String(p.price),
+      priceCurrency: CURRENCY,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: String(p.price), priceCurrency: CURRENCY, unitText: "MONTH" },
+    })),
+    ...items.map((r) => ({ "@type": "Offer", name: r.name, description: r.detail, price: String(PRICES[r.key]), priceCurrency: CURRENCY })),
+  ];
 }
 
 function faqPage(items, url) {
@@ -75,6 +93,7 @@ export function structuredData(page) {
     provider: { "@id": id("person") },
     areaServed: [worldwide],
     availableChannel: { "@type": "ServiceChannel", serviceUrl: absolute("/"), availableLanguage: "en" },
+    offers: usdOffers(undefined, "all"),
   };
   const website = { "@type": "WebSite", "@id": id("website"), url: absolute("/"), name: `${profile.name} — Video Editor`, publisher: { "@id": id("person") }, inLanguage: "en" };
   const webPage = {
@@ -112,7 +131,8 @@ export function structuredData(page) {
     url,
     provider: { "@id": id("person") },
     areaServed: areaFor(page),
-    ...(page.pricing && {
+    ...(page.prices && { offers: usdOffers(page.prices, page.plan) }),
+    ...(!page.prices && page.pricing && {
       offers: page.pricing.map((p) => ({ "@type": "Offer", name: p.name, description: p.price, priceCurrency: "LKR" })),
     }),
   };

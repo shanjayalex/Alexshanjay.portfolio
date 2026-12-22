@@ -1,6 +1,7 @@
 import { MotionConfig } from "framer-motion";
 import { FiArrowUpRight, FiLinkedin } from "react-icons/fi";
 import { packages, process, profile, seoPages, shorts, socials, videos } from "../data/content";
+import { INCLUDED, PLANS, PRICE_LIST, PRICES, usd } from "../data/pricing.ts";
 import { useLightbox } from "../lib/lightbox";
 import { fitLength } from "../lib/type";
 import Contact from "../components/sections/Contact";
@@ -61,7 +62,10 @@ function Heading({ kicker, children, id }) {
 // pre-rendered at /<slug>/ with its own head tags (src/lib/seo.js).
 export default function ServicePage({ page }) {
   const title = page.h1.replaceAll("\\n", "\n");
-  const pricing = page.pricing ?? (page.packagesFromContent ? packages.filter((p) => p.price >= 20000).map((p) => ({ name: `${p.name} — ${p.description}`, price: rupees(p.price) })) : null);
+  // USD pages list items from pricing.ts; Sri Lanka pages keep their rupee rows.
+  const usdRows = page.prices?.map((key) => PRICE_LIST.find((r) => r.key === key)).filter(Boolean).map((r) => ({ name: `${r.name} — ${r.detail}`, price: usd(PRICES[r.key]) }));
+  const pricing = usdRows ?? page.pricing ?? (page.packagesFromContent ? packages.filter((p) => p.price >= 20000).map((p) => ({ name: `${p.name} — ${p.description}`, price: rupees(p.price) })) : null);
+  const plan = PLANS.find((p) => p.id === page.plan);
   const related = seoPages.filter((p) => p.slug !== page.slug && !p.footerOnly);
 
   return (
@@ -160,7 +164,7 @@ export default function ServicePage({ page }) {
             {pricing && (
               <section className="px-[var(--gutter)] pb-20 md:pb-28" aria-labelledby="price-h">
                 <div className="mx-auto max-w-[1600px]">
-                  <Heading kicker="Rates · LKR" id="price-h">
+                  <Heading kicker={usdRows ? "Prices · USD" : "Rates · LKR"} id="price-h">
                     Prices
                   </Heading>
                   <dl className="border-t border-ink/20">
@@ -171,7 +175,33 @@ export default function ServicePage({ page }) {
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-4 text-[15px]">Prices in Sri Lankan rupees. International clients get a quote in their currency.</p>
+                  <p className="mt-4 text-[15px]">
+                    {usdRows ? "Prices in US dollars. I can quote in your currency. Monthly plans with 4 or more videos get 10% off." : "Prices in Sri Lankan rupees, for clients in Sri Lanka. Clients abroad: see the USD plans on the home page."}
+                  </p>
+                  {plan && (
+                    <div className="paper-card mt-8 flex flex-col justify-between gap-6 !border-2 !border-orange-deep p-6 md:flex-row md:items-center md:p-8">
+                      <div>
+                        <p className="mono-label">
+                          <b className="font-bold text-ink">Suggested plan</b> · {plan.name}
+                        </p>
+                        <p className="card-title mt-2 text-[clamp(1.5rem,2.6vw,2.2rem)]">
+                          {usd(plan.price)}
+                          <span className="text-lg text-ink-2"> /month</span>
+                        </p>
+                        <p className="mt-1">
+                          {plan.items.join(" · ")} · {INCLUDED.join(" · ").toLowerCase()}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-3">
+                        <a href={`/?builder=1&plan=${plan.id}#plans`} className="pill pill-orange">
+                          Customise this plan <FiArrowUpRight />
+                        </a>
+                        <a href="/#plans" className="pill pill-outline">
+                          All plans
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </section>
             )}

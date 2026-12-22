@@ -91,7 +91,7 @@ export const sections = {
   work: { meta: ["Selected work", "2023 — 2026"], ghost: "Edited with Heart", script: "motion", title: "Work", tag: "Pick what you need" },
   about: { meta: ["The Editor", "Since 2023"], ghost: "Built with Heart", script: "hello", title: "About", tag: "Skills & Tools" },
   journey: { meta: ["Experience", "Education"], ghost: "Step by step", script: "path", title: "Journey", tag: "2022 — 2026" },
-  services: { meta: ["What I do", "Rates in LKR"], ghost: "Built with Heart", script: "offer", title: "Services", tag: "Edit · Motion · Design" },
+  services: { meta: ["What I do", "Prices in USD"], ghost: "Built with Heart", script: "offer", title: "Services", tag: "Edit · Motion · Design" },
   faq: { meta: ["Questions", "Answers"], ghost: "Good to know", script: "asked", title: "FAQ", tag: "Before you book" },
   contact: { meta: ["Hire Me", "Open for work"], ghost: "Edited with Heart", script: "together", lines: ["Let's make", "something"] },
 };
@@ -408,14 +408,7 @@ export const services = [
   { title: "AI-assisted visuals", text: "AI-assisted visuals and content workflows, finished by hand." },
 ];
 
-// Prices in Sri Lankan rupees. Remove `rates`, `packages`, the price FAQ and
-// the shoot page's prices if you'd rather not publish them.
-export const rates = {
-  reelFrom: "Rs. 4,000",
-  packagesFrom: "Rs. 25,000",
-  packagesNote: "2 Reels + 15 photos",
-};
-
+// Sri Lankan rupees, for the shoot page only (Sri Lankan clients).
 // Listed in the structured data and llms.txt (not shown as cards on the page).
 export const packages = [
   { name: "Starter Content", price: 25000, description: "2-hour shoot, 2 Reels, 15 edited photos" },
@@ -436,8 +429,8 @@ export const faq = [
     a: "Alex Shanjay is a Jaffna-based video editor who creates Reels, Shorts, cinematic edits and colour-graded content for businesses and creators, with shoots available islandwide in Sri Lanka.",
   },
   {
-    q: "How much does Reel editing cost in Sri Lanka?",
-    a: "Basic Reel editing starts from Rs. 4,000 and premium Reel editing is Rs. 6,000–8,000+. Shoot-and-edit content packages start at Rs. 25,000 for 2 Reels and 15 edited photos.",
+    q: "How much does video editing cost?",
+    a: "Reels and Shorts start at $35 (clean edit) or $60 (premium edit). YouTube videos start at $150 and ads at $90. Monthly plans start at $199. I can quote in your currency.",
   },
   {
     q: "Does Alex Shanjay work with clients outside Jaffna?",
@@ -565,9 +558,9 @@ export const seoPages = [
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Video editing services for Reels, YouTube, ads and brand films",
     nav: "Video editing services",
-    title: "Video Editing Services — Reels, YouTube, Ads & Brand Films | Sri Lanka",
+    title: "Video Editing Services — Reels, YouTube, Ads & Brand Films | Alex Shanjay",
     description:
-      "Professional video editing services from Sri Lanka: Instagram Reels and YouTube Shorts, YouTube videos, brand films, ads, event videos, colour grading and motion graphics. Remote, worldwide.",
+      "Remote video editing for Reels, YouTube Shorts, YouTube videos, brand films and ads, with colour grading and motion graphics. Prices in USD, monthly plans from $199.",
     kicker: ["Video editing", "Services"],
     h1: "Video\nEditing",
     script: "services",
@@ -583,17 +576,15 @@ export const seoPages = [
       { title: "Colour correction & grading", text: "Cinematic colour for film and social content, from LOG footage to a finished look." },
       { title: "Motion graphics", text: "Animated titles, logo animations, lower thirds and text animation." },
     ],
-    pricing: [
-      { name: "Basic Reel editing", price: "from Rs. 4,000" },
-      { name: "Premium Reel editing", price: "Rs. 6,000–8,000+" },
-      { name: "YouTube videos & brand films", price: "quoted per project" },
-      { name: "Express delivery", price: "+25–40%" },
-    ],
+    // USD prices from src/data/pricing.ts
+    prices: ["shortClean", "shortPremium", "youtube", "youtubeExtra", "ad", "thumbnail"],
+    plan: "growth",
     work: ["oLNeoaWaiGk", "WOBtJHS2HF4", "VnaE8Qpd1GI", "vpLkwCO7nB8"],
     serviceType: "Video editing",
     faq: [
       { q: "What video editing services do you offer?", a: "Reels and Shorts editing, YouTube video editing, brand films and ads, event and birthday videos, colour correction and grading, and motion graphics such as animated titles and logo animations." },
-      { q: "How long does video editing take?", a: "Reels are delivered in 5–7 working days. Express delivery is available for an extra 25–40%. Longer projects get a timeline with the quote." },
+      { q: "How much does it cost?", a: "Reels and Shorts start at $35, YouTube videos at $150 and ads at $90. Monthly plans start at $199. Build your own plan on the home page to see the price straight away. I can quote in your currency." },
+      { q: "How long does video editing take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more. Longer projects get a timeline with the quote." },
       { q: "How many revisions are included?", a: "Two rounds of reasonable revisions are included per video." },
       { q: "What do I need to send?", a: "Your footage (or a link to it), any logos, music or references you like, the platform it's for, and your deadline." },
     ],
@@ -636,9 +627,9 @@ export const seoPages = [
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Instagram Reels, TikTok & YouTube Shorts editing",
     nav: "Reels & Shorts editing",
-    title: "Instagram Reels & YouTube Shorts Editing — Sri Lanka | From Rs. 4,000",
+    title: "Instagram Reels & YouTube Shorts Editing | From $35 | Alex Shanjay",
     description:
-      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. Edited in Sri Lanka by Alex Shanjay for brands and creators worldwide.",
+      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. From $35 a Reel, monthly plans from $199. Remote, for creators and brands worldwide.",
     kicker: ["Vertical", "9:16"],
     h1: "Reels &\nShorts",
     script: "scroll-stop",
@@ -652,18 +643,16 @@ export const seoPages = [
       { title: "Music & sound design", text: "Cuts timed to the beat, with sound effects that make it feel alive." },
       { title: "Every format", text: "9:16 for Reels, TikTok and Shorts, plus 1:1 and 4:5 versions when you need them." },
     ],
-    pricing: [
-      { name: "Basic Reel edit", price: "from Rs. 4,000" },
-      { name: "Premium Reel edit", price: "Rs. 6,000–8,000+" },
-      { name: "Monthly content plans", price: "from Rs. 55,000 / month" },
-    ],
+    // USD prices from src/data/pricing.ts
+    prices: ["shortClean", "shortPremium", "extraFormat", "thumbnail"],
+    plan: "starter",
     work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "FE2bpUpP7DA", "wvOW2gVi9sk", "DbFmiYm_jmk", "vKySIb66TRs"],
     serviceType: "Short-form video editing",
     faq: [
-      { q: "How much does Reel editing cost?", a: "Basic Reel editing starts from Rs. 4,000 and premium Reel editing is Rs. 6,000–8,000+. Monthly content plans start from Rs. 55,000 per month." },
+      { q: "How much does Reel editing cost?", a: "A clean Reel edit is $35 and a premium edit is $60, up to 60 seconds. Monthly plans start at $199 for 4 Reels. I can quote in your currency." },
       { q: "Do you edit TikToks and YouTube Shorts too?", a: "Yes — the same vertical edit works for Instagram Reels, TikTok and YouTube Shorts, and I can deliver a version for each." },
       { q: "Can you add captions and music?", a: "Yes. Captions, text animation, music and sound design are part of every Reel edit." },
-      { q: "How fast can I get a Reel?", a: "Reels are delivered in 5–7 working days, or faster with express delivery for an extra 25–40%." },
+      { q: "How fast can I get a Reel?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
     ],
   },
 ];
