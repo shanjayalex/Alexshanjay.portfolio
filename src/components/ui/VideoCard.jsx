@@ -2,6 +2,7 @@ import { FiPlay } from "react-icons/fi";
 import ScrubThumb from "./ScrubThumb";
 
 const pad = (n) => String(n).padStart(2, "0");
+const runtime = (s) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
 
 // 16:9 episode card. `variant`: "default" | "featured" | "compact" (hero tray, with Watch pill).
 export default function VideoCard({ video, number, onOpen, variant = "default", eager = false }) {
@@ -19,6 +20,11 @@ export default function VideoCard({ video, number, onOpen, variant = "default", 
     >
       <span className={`thumb-zoom relative block aspect-video overflow-hidden bg-tray ${compact ? "rounded-[12px]" : "rounded-[14px]"}`}>
         <ScrubThumb id={video.id} eager={eager} />
+        {video.seconds && (
+          <span className="absolute bottom-2 right-2 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-white" aria-label={`Length ${runtime(video.seconds)}`}>
+            {runtime(video.seconds)}
+          </span>
+        )}
         <span className="play-badge">
           <span>
             <FiPlay className="ml-0.5 h-6 w-6 fill-current" />
@@ -27,9 +33,13 @@ export default function VideoCard({ video, number, onOpen, variant = "default", 
       </span>
 
       <span className={`flex items-center justify-between gap-3 ${compact ? "mt-2.5" : "mt-4"}`}>
-        <span className="mono-label">
-          Episode # <b className="font-bold text-ink">{pad(number)}</b>
-        </span>
+        {video.label ? (
+          <span className="chip is-orange">{video.label}</span>
+        ) : (
+          <span className="mono-label">
+            Episode # <b className="font-bold text-ink">{pad(number)}</b>
+          </span>
+        )}
         {compact ? (
           <span className="pill pill-orange pill-sm min-h-[26px] text-[11px]">
             <FiPlay className="h-3 w-3 fill-current" /> Watch

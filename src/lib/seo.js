@@ -21,6 +21,8 @@ const allVideos = [
   ...shorts.map((v) => ({ ...v, vertical: true })),
 ];
 
+const isoDuration = (s) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ""}${s % 60}S`;
+
 function videoObject(v) {
   return {
     "@type": "VideoObject",
@@ -28,7 +30,7 @@ function videoObject(v) {
     description: `${v.title} — ${v.category.toLowerCase()} video edited by ${profile.name}, video editor in Sri Lanka.`,
     thumbnailUrl: thumb(v.id, v.vertical),
     ...(v.uploaded && { uploadDate: v.uploaded }),
-    ...(v.seconds && { duration: `PT${v.seconds}S` }),
+    ...(v.seconds && { duration: isoDuration(v.seconds) }),
     embedUrl: `https://www.youtube.com/embed/${parseId(v.id)}`,
     url: watchUrl(v.id, v.vertical),
     creator: { "@id": id("person") },

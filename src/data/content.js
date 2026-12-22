@@ -118,7 +118,10 @@ export const showreel = {
 // (Google needs an upload date for video results). Add them for new videos too.
 export const videos = [
   // First = the featured, full-width card (and Episode 01 in the hero). Best edit goes here.
-  { id: "p_iU9eUdJz8", title: "3D Text Animation Edit", category: "Motion Graphics", year: 2026, featured: true, uploaded: "2026-10-25T02:21:21-07:00", seconds: 23 },
+  // Duration and upload date read from YouTube on 2026-12-23.
+  { id: "sSvYPpXF0Xc", title: "Talking Head, Kinetic Captions 01", category: "Talking head", label: "Client work", year: 2026, featured: true, uploaded: "2026-12-22T11:37:22-08:00", seconds: 131 },
+  { id: "9ltcwxqqt4o", title: "Talking Head, Kinetic Captions 02", category: "Talking head", label: "Client work", year: 2026, uploaded: "2026-12-22T11:39:22-08:00", seconds: 131 },
+  { id: "p_iU9eUdJz8", title: "3D Text Animation Edit", category: "Motion Graphics", year: 2026, uploaded: "2026-10-25T02:21:21-07:00", seconds: 23 },
   { id: "W0lmjEmC9Aw", title: "Recent Work — 01", category: "Recent Work", year: 2026, uploaded: "2026-12-10T05:05:49-08:00", seconds: 21 },
   { id: "Ekpb0qtH9YU", title: "Recent Work — 02", category: "Recent Work", year: 2026, uploaded: "2026-12-10T05:05:42-08:00", seconds: 16 },
   { id: "oLNeoaWaiGk", title: "Cinematic Reel", category: "Cinematic", year: 2026, uploaded: "2026-09-25T14:20:08-07:00", seconds: 8 },
