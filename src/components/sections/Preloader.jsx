@@ -5,7 +5,7 @@ import { finishIntro } from "../../lib/intro";
 import { lockScroll, unlockScroll } from "../../lib/scroll";
 import TornEdge from "../ui/TornEdge";
 
-const SEEN_KEY = "ax-preloaded";
+const SEEN_KEY = "as-preloaded";
 const FPS = 24;
 const pad = (n) => String(n).padStart(2, "0");
 const timecode = (frames) => `00:00:${pad(Math.floor(frames / FPS))}:${pad(frames % FPS)}`;

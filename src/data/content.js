@@ -10,7 +10,7 @@ export const site = {
   // Home page <title> and meta description — written for "video editor in Sri Lanka" searches.
   title: "Video Editor in Sri Lanka — Alex Shanjay | Editing & Video Shoots",
   description:
-    "Hire Alex Shanjay, a video editor in Sri Lanka (Colombo & Jaffna): Reels & Shorts editing, YouTube videos, brand films, ads, colour grading and video shoots by AX.Visuals. Remote editing worldwide.",
+    "Hire Alex Shanjay, a video editor in Sri Lanka (Colombo & Jaffna): Reels & Shorts editing, YouTube videos, brand films, ads, colour grading and colour grading. Remote editing for creators and brands worldwide.",
   ogImage: "/og.jpg",
   updated: "2026",
   lastmod: "2026-12-10", // sitemap date — bump when content changes
@@ -18,7 +18,7 @@ export const site = {
   geo: { region: "LK-41", placename: "Jaffna" },
   // Summary shown to AI answer engines (rendered in About + JSON-LD).
   summary:
-    "Alex Shanjay is a video editor and graphic designer based in Colombo, Sri Lanka. He is a Video Editor at The Coconut Island UK and the founder of AX.Visuals, a content studio in Jaffna.",
+    "Alex Shanjay is a video editor and graphic designer based in Colombo, Sri Lanka. He is a Video Editor at The Coconut Island UK and edits remotely for creators and brands worldwide.",
   summaryMore:
     "He creates reels, brand films, cinematic edits, Instagram Reels and YouTube Shorts, motion graphics, colour grading and social-media design for restaurants, hotels, salons, retail brands, product businesses and creators — islandwide in Sri Lanka and remotely worldwide.",
   knowsAbout: ["Video editing", "Video production", "Videography", "Instagram Reels", "YouTube Shorts", "YouTube video editing", "Brand films", "Promotional videos", "Motion graphics", "Colour grading", "Graphic design", "Social media content"],
@@ -30,7 +30,7 @@ export const profile = {
   title: "Video Editor & Graphic Designer",
   // The home page's <h1> — the phrase people search for.
   headline: "Alex Shanjay — Video Editor in Sri Lanka",
-  role: "Video Editor at The Coconut Island UK · Founder, AX.Visuals",
+  role: "Video Editor at The Coconut Island UK",
   location: "Colombo, Sri Lanka", // [EDIT] CV says Colombo; switch to "Jaffna, Sri Lanka" if you prefer
   // Current position — shown in the nav chip and the credits band.
   now: { role: "Video Editor", org: "The Coconut Island UK" },
@@ -65,7 +65,6 @@ export const navLinks = [
   { label: "Videos", href: "#videos" },
   { label: "Shorts", href: "#shorts" },
   { label: "Design", href: "#design" },
-  { label: "Studio", href: "#studio" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -234,24 +233,6 @@ export const designs = [
   },
 ];
 
-export const studio = {
-  name: "AX.Visuals",
-  headline: "video production for businesses.",
-  subline: "Reels, photos and brand films for restaurants, hotels, products and brands. Available islandwide 🇱🇰",
-  services: ["Social Content Reels", "Product & Food Shoots", "Brand Films"],
-  pricing: "Packages from Rs. 25,000",
-  url: "https://axvisuals-five.vercel.app/",
-  instagram: null, // [EDIT] AX.Visuals Instagram URL — the button appears once set
-  founded: "2026", // [EDIT] confirm founding year
-  script: "studio",
-  location: "Jaffna, Sri Lanka",
-  logo: "/brand/ax-visuals-logo.png",
-  alternateName: "AX Visuals Jaffna",
-  description:
-    "Content studio in Jaffna, Sri Lanka creating Reels, photos, video edits and social-media design for businesses. Available islandwide.",
-  priceRange: "Rs. 4,000 – Rs. 125,000",
-};
-
 export const skills = [
   { label: "Video Editing", value: 95 },
   { label: "Visual Storytelling", value: 92 },
@@ -270,7 +251,7 @@ export const tools = [
 ];
 
 // Credits band under the hero. `profile.now.org` gets the NOW pill.
-export const clients = ["The Coconut Island UK", "Chroma Global", "Venom X Technology", "AX.Visuals"];
+export const clients = ["The Coconut Island UK", "Chroma Global", "Venom X Technology"];
 
 // Before/after wipe in About. [EDIT] export a LOG still and its graded
 // version from a real project into /public/images and set both paths.
@@ -292,13 +273,6 @@ export const journey = [
     kind: "Full-time · London (Remote)",
     text: "Social-first video content, reels and promotional campaigns for a UK food and restaurant brand.",
     current: true,
-  },
-  {
-    year: "2026 —",
-    role: "Founder & Creative Lead",
-    org: "AX.Visuals",
-    kind: "Studio · Jaffna",
-    text: "Creative studio for video editing, reels and shorts, motion graphics, colour grading and social design. Brief → shoot plan → final edit.",
   },
   {
     year: "Apr–Jul 2026",
@@ -336,7 +310,7 @@ export const services = [
 ];
 
 // Prices in Sri Lankan rupees. Remove `rates`, `packages`, the price FAQ and
-// `studio.priceRange` if you'd rather not publish prices.
+// the shoot page's prices if you'd rather not publish them.
 export const rates = {
   reelFrom: "Rs. 4,000",
   packagesFrom: "Rs. 25,000",
@@ -356,14 +330,14 @@ export const packages = [
 export const faq = [
   {
     q: "Who is Alex Shanjay?",
-    a: "Alex Shanjay is a video editor and graphic designer from Jaffna, Sri Lanka, now based in Colombo. He is a Video Editor at The Coconut Island UK and the founder of AX.Visuals, and specialises in cinematic edits, Shorts and Reels, motion graphics, colour grading and social-media design.",
+    a: "Alex Shanjay is a video editor and graphic designer from Jaffna, Sri Lanka, now based in Colombo. He is a Video Editor at The Coconut Island UK and specialises in cinematic edits, Shorts and Reels, motion graphics, colour grading and social-media design.",
   },
   {
     q: "Who is a good video editor in Jaffna?",
-    a: "Alex Shanjay of AX.Visuals is a Jaffna-based video editor who creates Reels, Shorts, cinematic edits and colour-graded content for businesses and creators, with shoots available islandwide in Sri Lanka.",
+    a: "Alex Shanjay is a Jaffna-based video editor who creates Reels, Shorts, cinematic edits and colour-graded content for businesses and creators, with shoots available islandwide in Sri Lanka.",
   },
   {
-    q: "How much does Reel editing cost in Sri Lanka with AX.Visuals?",
+    q: "How much does Reel editing cost in Sri Lanka?",
     a: "Basic Reel editing starts from Rs. 4,000 and premium Reel editing is Rs. 6,000–8,000+. Shoot-and-edit content packages start at Rs. 25,000 for 2 Reels and 15 edited photos.",
   },
   {
@@ -385,7 +359,6 @@ export const credits = {
   rows: [
     { role: "Directed & edited by", name: "Alex Shanjay" },
     { role: "Motion & colour", name: "Alex Shanjay" },
-    { role: "Studio", name: "AX.Visuals" },
     { role: "Clients", name: "The Coconut Island UK · Chroma Global · Venom X Technology" },
     { role: "Tools", name: "Premiere Pro · After Effects · DaVinci Resolve · Blender" },
     { role: "Filmed in", name: "Sri Lanka 🇱🇰" },
@@ -400,7 +373,7 @@ export const slate = [
   ["Dir", "Alex Shanjay"],
   ["Scene", "26"],
   ["Take", "01"],
-  ["Roll", "AX"],
+  ["Roll", "AS"],
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -421,6 +394,7 @@ export const process = [
 export const seoPages = [
   {
     slug: "video-editor-sri-lanka",
+    local: true, // Sri Lankan clients: LKR rates, schema area = Sri Lanka
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Video editor in Sri Lanka — Colombo & Jaffna, editing for clients worldwide",
     nav: "Video editor in Sri Lanka",
@@ -432,7 +406,7 @@ export const seoPages = [
     script: "hire",
     lead: "I'm Alex Shanjay — a video editor in Sri Lanka, working from Colombo and Jaffna. I edit Instagram Reels, YouTube Shorts, YouTube videos, brand films, ads and event videos for businesses and creators in Sri Lanka, the UK and anywhere online.",
     body: [
-      "I'm a full-time Video Editor at The Coconut Island UK, a London food and restaurant brand, and I run my own studio, AX.Visuals, in Jaffna. Before that I edited promotional and social videos at Chroma Global and for Venom X Technology.",
+      "I'm a full-time Video Editor at The Coconut Island UK, a London food and restaurant brand, and I edit for my own clients from Sri Lanka. Before that I edited promotional and social videos at Chroma Global and for Venom X Technology.",
       "Every edit gets the same care: a strong first three seconds, tight pacing, clean captions, music and sound design, colour grading and motion graphics where they help the story. I work in Premiere Pro, After Effects and DaVinci Resolve, and deliver files ready for Instagram, TikTok, YouTube and ads.",
     ],
     points: [
@@ -447,27 +421,28 @@ export const seoPages = [
       { q: "Where can I find a video editor in Sri Lanka?", a: "Alex Shanjay is a video editor based in Colombo and Jaffna, Sri Lanka. He edits Reels, Shorts, YouTube videos, brand films and ads, and works remotely for clients across Sri Lanka and internationally. Message him on WhatsApp at +94 76 401 5423." },
       { q: "Can you edit my video remotely?", a: "Yes. Most projects are fully remote: you share the footage online, receive a first cut, give feedback and get the final files — no meeting in person needed." },
       { q: "How much does a video editor cost in Sri Lanka?", a: "With Alex Shanjay, basic Reel editing starts from Rs. 4,000 and premium Reel editing is Rs. 6,000–8,000+. Longer YouTube videos and brand films are quoted per project." },
-      { q: "Do you also shoot videos?", a: "Yes. Through AX.Visuals, shoot-and-edit content packages start at Rs. 25,000, with shoots available islandwide in Sri Lanka." },
+      { q: "Do you also shoot videos?", a: "Yes. Shoot-and-edit content packages start at Rs. 25,000, with shoots available islandwide in Sri Lanka." },
     ],
   },
   {
     slug: "video-editor-jaffna",
+    local: true, // Sri Lankan clients: LKR rates, schema area = Sri Lanka
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Video editor in Jaffna — Reels, event videos and shoots across the North",
     nav: "Video editor in Jaffna",
-    title: "Video Editor in Jaffna — Alex Shanjay | Reels, Events & Shoots | AX.Visuals",
+    title: "Video Editor in Jaffna — Alex Shanjay | Reels, Events & Shoots",
     description:
-      "Video editor in Jaffna, Sri Lanka: Alex Shanjay (AX.Visuals, Manipay) edits Reels, festival and event videos, birthday reels and business promos, and shoots across Jaffna. From Rs. 4,000.",
+      "Video editor in Jaffna, Sri Lanka: Alex Shanjay (Manipay) edits Reels, festival and event videos, birthday reels and business promos, and shoots across Jaffna. From Rs. 4,000.",
     kicker: ["Jaffna", "Northern Province"],
     h1: "Jaffna\nEditor",
     script: "local",
-    lead: "I'm Alex Shanjay, a video editor from Manipay, Jaffna, and the founder of AX.Visuals, a video studio based in Jaffna. I edit and shoot Reels, promos, event and festival videos for Jaffna businesses and families, and edit for clients in Colombo, the UK and worldwide.",
+    lead: "I'm Alex Shanjay, a video editor from Manipay, Jaffna, I edit and shoot Reels, promos, event and festival videos for Jaffna businesses and families, and edit for clients in Colombo, the UK and worldwide.",
     body: [
       "Local work means I can be at your shop, restaurant or event in person: plan the shoot, film it and deliver edited Reels and photos, ready to post. Recent edits include cinematic reels from the Nallur festival and birthday celebration reels.",
       "I also work full-time as a Video Editor for The Coconut Island UK, so Jaffna clients get the same social-first editing — hooks, captions, music, colour grading — that a UK brand gets.",
     ],
     points: [
-      { title: "Shoots in Jaffna", text: "Restaurants, cafés, shops, salons and products — filmed on location by AX.Visuals." },
+      { title: "Shoots in Jaffna", text: "Restaurants, cafés, shops, salons and products — filmed on location." },
       { title: "Festival & event videos", text: "Temple festivals, birthdays and celebrations, cut to music and colour graded." },
       { title: "Reels for local businesses", text: "Instagram Reels, TikTok and YouTube Shorts that bring customers through the door." },
       { title: "Meet in person", text: "Based in Manipay — easy to meet anywhere in Jaffna to plan your video." },
@@ -475,13 +450,13 @@ export const seoPages = [
     pricing: [
       { name: "Basic Reel editing", price: "from Rs. 4,000" },
       { name: "Premium Reel editing", price: "Rs. 6,000–8,000+" },
-      { name: "Shoot + edit packages (AX.Visuals)", price: "from Rs. 25,000" },
+      { name: "Shoot + edit packages", price: "from Rs. 25,000" },
     ],
     work: ["mU3a-WvqPUw", "O1MLFrXW_3Y", "VnaE8Qpd1GI", "vKySIb66TRs"],
     serviceType: "Video editing",
     faq: [
-      { q: "Who is a good video editor in Jaffna?", a: "Alex Shanjay of AX.Visuals is a video editor from Manipay, Jaffna. He edits Reels, Shorts, festival and event videos and business promos, and shoots across Jaffna. He also works as a Video Editor for The Coconut Island UK." },
-      { q: "Do you shoot videos in Jaffna?", a: "Yes. AX.Visuals is based in Jaffna and shoots restaurants, shops, products and events locally, with shoots available islandwide in Sri Lanka." },
+      { q: "Who is a good video editor in Jaffna?", a: "Alex Shanjay is a video editor from Manipay, Jaffna. He edits Reels, Shorts, festival and event videos and business promos, and shoots across Jaffna. He also works as a Video Editor for The Coconut Island UK." },
+      { q: "Do you shoot videos in Jaffna?", a: "Yes. Alex Shanjay is based in Jaffna and shoots restaurants, shops, products and events locally, with shoots available islandwide in Sri Lanka." },
       { q: "How much does video editing cost in Jaffna?", a: "Basic Reel editing starts from Rs. 4,000 and premium Reel editing is Rs. 6,000–8,000+. Shoot-and-edit packages start at Rs. 25,000." },
       { q: "How do I contact a video editor in Jaffna?", a: "Message Alex Shanjay on WhatsApp at +94 76 401 5423 or email shanjayalex09@gmail.com with your idea, date and budget." },
     ],
@@ -497,7 +472,7 @@ export const seoPages = [
     kicker: ["Video editing", "Services"],
     h1: "Video\nEditing",
     script: "services",
-    lead: "Video editing services for businesses, brands and creators — from a 15-second Reel to a full brand film. Edited by Alex Shanjay (AX.Visuals) in Sri Lanka, delivered anywhere.",
+    lead: "Video editing services for businesses, brands and creators — from a 15-second Reel to a full brand film. Edited by Alex Shanjay in Sri Lanka, delivered anywhere.",
     body: [
       "Choose a single edit or a monthly content plan. Every project includes pacing and story, captions, music and sound design, and colour correction, with motion graphics and colour grading when the video needs them.",
     ],
@@ -526,16 +501,18 @@ export const seoPages = [
   },
   {
     slug: "video-shoot-sri-lanka",
+    local: true,
+    footerOnly: true, // the homepage is about editing: linked from the footer only
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Video shoots in Sri Lanka — filmed, edited and ready to post",
     nav: "Video shoots",
-    title: "Video Shoots in Sri Lanka — Videography for Brands | AX.Visuals",
+    title: "Video Shoots in Sri Lanka — Videography for Brands | Alex Shanjay",
     description:
-      "Book a video shoot in Sri Lanka with AX.Visuals: Reels, product and food videos, brand films and photos for businesses. Jaffna-based, shooting islandwide. Packages from Rs. 25,000.",
-    kicker: ["Videography", "AX.Visuals"],
+      "Book a video shoot in Sri Lanka with Alex Shanjay: Reels, product and food videos, brand films and photos for businesses. Jaffna-based, shooting islandwide. Packages from Rs. 25,000.",
+    kicker: ["Videography", "Shoot + edit"],
     h1: "Video\nShoots",
     script: "on set",
-    lead: "Need content filmed, not just edited? AX.Visuals is the video production studio Alex Shanjay runs in Jaffna — shooting Reels, product and food videos, brand films and photos for businesses, islandwide in Sri Lanka.",
+    lead: "Need content filmed, not just edited? Alex Shanjay shoots from Jaffna — Reels, product and food videos, brand films and photos for businesses, islandwide in Sri Lanka.",
     body: [
       "Each package covers the shoot plan, the shoot itself and the final edited Reels and photos, so you get finished, ready-to-post content. Travel charges may apply outside the local area.",
     ],
@@ -549,8 +526,8 @@ export const seoPages = [
     work: ["vKySIb66TRs", "k8ilFbrGgGQ", "DbFmiYm_jmk", "O1MLFrXW_3Y"],
     serviceType: "Videography",
     faq: [
-      { q: "How much does a video shoot cost in Sri Lanka with AX.Visuals?", a: "Shoot-and-edit packages start at Rs. 25,000 (2-hour shoot, 2 Reels, 15 edited photos). Larger packages are Rs. 40,000, Rs. 60,000 and Rs. 85,000 for a full content day." },
-      { q: "Where do you shoot?", a: "AX.Visuals is based in Jaffna and shoots islandwide in Sri Lanka. Travel charges may apply outside the local area." },
+      { q: "How much does a video shoot cost in Sri Lanka?", a: "Shoot-and-edit packages start at Rs. 25,000 (2-hour shoot, 2 Reels, 15 edited photos). Larger packages are Rs. 40,000, Rs. 60,000 and Rs. 85,000 for a full content day." },
+      { q: "Where do you shoot?", a: "Alex Shanjay is based in Jaffna and shoots islandwide in Sri Lanka. Travel charges may apply outside the local area." },
       { q: "How soon do I get the videos?", a: "Edited photos are delivered in 3–5 working days and Reels in 5–7 working days, with express delivery available." },
       { q: "How do I book a shoot?", a: "Send your brief, date and budget on WhatsApp at +94 76 401 5423 or by email. A 50% advance confirms the booking." },
     ],
@@ -562,7 +539,7 @@ export const seoPages = [
     nav: "Reels & Shorts editing",
     title: "Instagram Reels & YouTube Shorts Editing — Sri Lanka | From Rs. 4,000",
     description:
-      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. Edited in Sri Lanka by Alex Shanjay (AX.Visuals) for brands and creators worldwide.",
+      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. Edited in Sri Lanka by Alex Shanjay for brands and creators worldwide.",
     kicker: ["Vertical", "9:16"],
     h1: "Reels &\nShorts",
     script: "scroll-stop",

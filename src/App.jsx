@@ -13,7 +13,6 @@ import Showreel from "./components/sections/Showreel";
 import Videos from "./components/sections/Videos";
 import Shorts from "./components/sections/Shorts";
 import Design from "./components/sections/Design";
-import Studio from "./components/sections/Studio";
 import Services from "./components/sections/Services";
 import About from "./components/sections/About";
 import Journey from "./components/sections/Journey";
@@ -54,7 +53,6 @@ export default function App() {
           <Videos />
           <Shorts />
           <Design />
-          <Studio />
           <Services />
           <About />
           <Journey />

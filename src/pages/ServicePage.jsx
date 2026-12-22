@@ -62,7 +62,7 @@ function Heading({ kicker, children, id }) {
 export default function ServicePage({ page }) {
   const title = page.h1.replaceAll("\\n", "\n");
   const pricing = page.pricing ?? (page.packagesFromContent ? packages.filter((p) => p.price >= 20000).map((p) => ({ name: `${p.name} — ${p.description}`, price: rupees(p.price) })) : null);
-  const related = seoPages.filter((p) => p.slug !== page.slug);
+  const related = seoPages.filter((p) => p.slug !== page.slug && !p.footerOnly);
 
   return (
     <MotionConfig reducedMotion="user">

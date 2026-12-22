@@ -10,7 +10,6 @@ const CLIPS = [
   { id: "videos", label: "Videos" },
   { id: "shorts", label: "Shorts" },
   { id: "design", label: "Design" },
-  { id: "studio", label: "Studio" },
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },

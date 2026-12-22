@@ -27,7 +27,7 @@ export default function PosterPlaceholder({ item, index = 0, large = false }) {
         aria-label={`${item.title} — poster`}
       >
         <div className="flex justify-between font-mono text-[3.2cqw] uppercase tracking-[0.18em] opacity-80">
-          <span>AX.Visuals</span>
+          <span>Alex Shanjay</span>
           <span>No. {String(index + 1).padStart(2, "0")}</span>
         </div>
         <div className="relative">

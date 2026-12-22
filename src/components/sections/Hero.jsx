@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { designs, heroDesigns as heroDesignIds, profile, sections, studio, videos } from "../../data/content";
+import { designs, heroDesigns as heroDesignIds, profile, sections, videos } from "../../data/content";
 import { useGsap } from "../../hooks/useGsap";
 import { gsap, DESKTOP_MOTION, MOTION, SCRIPT_HIDDEN, SCRIPT_SHOWN } from "../../lib/gsap";
 import { onIntroDone } from "../../lib/intro";
@@ -120,8 +120,8 @@ export default function Hero() {
           <MagneticButton href="#contact" className="pill pill-orange">
             Hire me
           </MagneticButton>
-          <MagneticButton href={studio.url} target="_blank" rel="noreferrer" className="pill pill-outline">
-            Visit AX.Visuals <FiArrowUpRight />
+          <MagneticButton href="#videos" className="pill pill-outline">
+            Watch the work <FiArrowUpRight />
           </MagneticButton>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
-import { rates, sections, seoPages, services, studio } from "../../data/content";
+import { rates, sections, seoPages, services } from "../../data/content";
 import { useStaggerIn } from "../../hooks/useStaggerIn";
 import SectionHeader from "../ui/SectionHeader";
 import Tray from "../ui/Tray";
@@ -39,14 +39,6 @@ export default function Services() {
                 <p className="mt-2 font-semibold">
                   Shoot + edit content packages from {rates.packagesFrom} ({rates.packagesNote}).
                 </p>
-                <a
-                  href={studio.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 font-bold underline decoration-2 underline-offset-4"
-                >
-                  All {studio.name} packages <FiArrowUpRight />
-                </a>
               </div>
             </li>
           </ul>
@@ -54,7 +46,7 @@ export default function Services() {
 
         <nav aria-label="Service details" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="mono-label">More detail</span>
-          {seoPages.map((page) => (
+          {seoPages.filter((p) => !p.footerOnly).map((page) => (
             <a key={page.slug} href={`/${page.slug}/`} className="inline-flex items-center gap-1 font-bold text-ink underline decoration-orange decoration-2 underline-offset-4">
               {page.nav} <FiArrowUpRight />
             </a>

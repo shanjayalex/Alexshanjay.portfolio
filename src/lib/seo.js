@@ -1,6 +1,6 @@
 // Head tags + JSON-LD for every pre-rendered page (home and the SEO landing
 // pages). Used by vite.config.js (dev) and scripts/prerender.js (build).
-import { faq, packages, profile, seoPages, shorts, showreel, site, socials, studio, videos } from "../data/content.js";
+import { faq, profile, seoPages, shorts, showreel, site, socials, videos } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
 
 const absolute = (path) => new URL(path, site.url).href;
@@ -8,14 +8,12 @@ const id = (hash) => absolute(`/#${hash}`);
 export const pagePath = (page) => (page ? `/${page.slug}/` : "/");
 export const findPage = (pathname) => seoPages.find((p) => pathname.replace(/\/+$/, "") === `/${p.slug}`) ?? null;
 
-const studioAddress = { "@type": "PostalAddress", addressLocality: "Jaffna", addressRegion: "Northern Province", addressCountry: "LK" };
 const personAddress = { "@type": "PostalAddress", addressLocality: profile.location.split(",")[0], addressCountry: "LK" };
-const areaServed = [
-  { "@type": "Country", name: "Sri Lanka" },
-  { "@type": "City", name: "Colombo" },
-  { "@type": "City", name: "Jaffna" },
-  { "@type": "Country", name: "United Kingdom" },
-];
+// Editing is remote, so the service is offered worldwide. The Sri Lanka pages
+// (local rates, shoots) narrow it with `page.local`.
+const worldwide = { "@type": "Place", name: "Worldwide" };
+const sriLanka = { "@type": "Country", name: "Sri Lanka" };
+const areaFor = (page) => (page?.local ? [sriLanka] : [worldwide]);
 
 const allVideos = [
   { ...showreel, category: "Showreel", vertical: false },
@@ -45,7 +43,7 @@ function faqPage(items, url) {
   };
 }
 
-// One connected graph per page: Person ↔ business ↔ website ↔ page ↔ FAQ ↔ videos.
+// One connected graph per page: Person ↔ service ↔ website ↔ page ↔ FAQ ↔ videos.
 export function structuredData(page) {
   const url = absolute(pagePath(page));
   const person = {
@@ -61,37 +59,23 @@ export function structuredData(page) {
     email: `mailto:${profile.email}`,
     telephone: profile.phone.replaceAll(" ", ""),
     address: personAddress,
-    worksFor: [{ "@type": "Organization", name: profile.now.org }, { "@id": id("business") }],
+    worksFor: { "@type": "Organization", name: profile.now.org },
     knowsAbout: site.knowsAbout,
     sameAs: socials.map((s) => s.href).filter(Boolean),
   };
-  const business = {
-    "@type": "ProfessionalService",
-    "@id": id("business"),
-    name: studio.name,
-    alternateName: studio.alternateName,
-    description: studio.description,
+  // Video editing as a service offered by the person (no company behind it).
+  const editing = {
+    "@type": "Service",
+    "@id": id("service"),
+    name: "Video editing",
+    serviceType: "Video editing",
+    description: site.description,
     url: absolute("/"),
-    logo: absolute(studio.logo),
-    image: absolute(site.ogImage),
-    founder: { "@id": id("person") },
-    telephone: profile.phone.replaceAll(" ", ""),
-    email: profile.email,
-    priceRange: studio.priceRange,
-    currenciesAccepted: "LKR",
-    address: studioAddress,
-    areaServed,
-    sameAs: [studio.url, studio.instagram].filter(Boolean),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: `${studio.name} services`,
-      itemListElement: [
-        ...seoPages.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.nav, url: absolute(pagePath(p)) } })),
-        ...packages.map((p) => ({ "@type": "Offer", name: p.name, price: String(p.price), priceCurrency: "LKR", description: p.description })),
-      ],
-    },
+    provider: { "@id": id("person") },
+    areaServed: [worldwide],
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: absolute("/"), availableLanguage: "en" },
   };
-  const website = { "@type": "WebSite", "@id": id("website"), url: absolute("/"), name: `${profile.name} — ${studio.name}`, publisher: { "@id": id("person") }, inLanguage: "en" };
+  const website = { "@type": "WebSite", "@id": id("website"), url: absolute("/"), name: `${profile.name} — Video Editor`, publisher: { "@id": id("person") }, inLanguage: "en" };
   const webPage = {
     "@type": page ? "WebPage" : "ProfilePage",
     "@id": `${url}#webpage`,
@@ -107,7 +91,7 @@ export function structuredData(page) {
   };
 
   if (!page) {
-    return { "@context": "https://schema.org", "@graph": [person, business, website, webPage, faqPage(faq, absolute("/")), ...allVideos.map(videoObject)] };
+    return { "@context": "https://schema.org", "@graph": [person, editing, website, webPage, faqPage(faq, absolute("/")), ...allVideos.map(videoObject)] };
   }
 
   const breadcrumb = {
@@ -125,14 +109,14 @@ export function structuredData(page) {
     serviceType: page.serviceType,
     description: page.description,
     url,
-    provider: [{ "@id": id("person") }, { "@id": id("business") }],
-    areaServed,
+    provider: { "@id": id("person") },
+    areaServed: areaFor(page),
     ...(page.pricing && {
       offers: page.pricing.map((p) => ({ "@type": "Offer", name: p.name, description: p.price, priceCurrency: "LKR" })),
     }),
   };
   const work = page.work.map((vid) => allVideos.find((v) => v.id === vid)).filter(Boolean);
-  return { "@context": "https://schema.org", "@graph": [person, business, website, webPage, breadcrumb, service, faqPage(page.faq, url), ...work.map(videoObject)] };
+  return { "@context": "https://schema.org", "@graph": [person, website, webPage, breadcrumb, service, faqPage(page.faq, url), ...work.map(videoObject)] };
 }
 
 // Tags in Vite's HtmlTagDescriptor shape ({ tag, attrs, children }).
@@ -148,7 +132,7 @@ export function headTags(page) {
     meta({ name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }),
     { tag: "link", attrs: { rel: "canonical", href: url } },
     meta({ property: "og:locale", content: site.locale }),
-    meta({ property: "og:site_name", content: `${profile.name} — ${studio.name}` }),
+    meta({ property: "og:site_name", content: `${profile.name} — Video Editor` }),
     meta({ property: "og:type", content: page ? "website" : "profile" }),
     meta({ property: "og:url", content: url }),
     meta({ property: "og:title", content: title }),

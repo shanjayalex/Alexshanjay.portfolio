@@ -2,19 +2,14 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, profile } from "../../data/content";
 import { lockScroll, unlockScroll } from "../../lib/scroll";
-import Logo from "../ui/Logo";
 import MagneticButton from "../ui/MagneticButton";
 import NowChip from "../ui/NowChip";
+import Wordmark from "../ui/Wordmark";
 
-function Monogram({ base }) {
+function Brand({ base }) {
   return (
-    <a href={base || "#top"} className="flex items-center gap-2.5" aria-label="Alex Shanjay — back to top">
-      <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper-2">
-        <Logo variant="mark" title={null} className="h-[21px] w-auto translate-y-[-0.5px]" />
-      </span>
-      <span className="mono-label hidden text-ink sm:inline lg:hidden 2xl:inline">
-        <b className="font-bold">Alex</b> Shanjay
-      </span>
+    <a href={base || "#top"} className="flex shrink-0 items-center px-2 text-ink" aria-label="Alex Shanjay — back to top">
+      <Wordmark className="text-[15px] sm:text-[17px]" />
     </a>
   );
 }
@@ -63,7 +58,7 @@ export default function Nav({ base = "" }) {
           aria-label="Main"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <Monogram base={base} />
+            <Brand base={base} />
             <NowChip base={base} />
           </div>
 
