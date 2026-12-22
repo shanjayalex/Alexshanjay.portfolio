@@ -8,8 +8,8 @@ import Wordmark from "../ui/Wordmark";
 
 function Brand({ base }) {
   return (
-    <a href={base || "#top"} className="flex shrink-0 items-center px-2 text-ink" aria-label="Alex Shanjay — back to top">
-      <Wordmark className="text-[15px] sm:text-[17px]" />
+    <a href={base || "#top"} className="flex shrink-0 items-center px-1.5 text-ink sm:px-2" aria-label="Alex Shanjay — back to top">
+      <Wordmark className="text-[13px] min-[400px]:text-[15px] sm:text-[17px]" />
     </a>
   );
 }
@@ -44,7 +44,7 @@ export default function Nav({ base = "" }) {
 
   return (
     <>
-      <a href={`${base}#videos`} className="sr-only-focusable pill pill-orange fixed left-4 top-4 z-[150]">
+      <a href={`${base}#work`} className="sr-only-focusable pill pill-orange fixed left-4 top-4 z-[150]">
         Skip to work
       </a>
 
@@ -54,10 +54,10 @@ export default function Nav({ base = "" }) {
         }`}
       >
         <nav
-          className="mx-auto flex h-[var(--nav-h)] max-w-[1600px] items-center justify-between gap-4 rounded-full border border-ink/10 bg-paper-2/80 pl-3 pr-3 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.5)] backdrop-blur-md"
+          className="mx-auto flex h-[var(--nav-h)] max-w-[1600px] items-center justify-between gap-2 rounded-full border border-ink/10 bg-paper-2/80 pl-2 pr-2 sm:gap-4 sm:pl-3 sm:pr-3 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.5)] backdrop-blur-md"
           aria-label="Main"
         >
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
             <Brand base={base} />
             <NowChip base={base} />
           </div>
@@ -76,7 +76,7 @@ export default function Nav({ base = "" }) {
           </ul>
 
           <div className="flex items-center gap-2">
-            <MagneticButton href="#contact" className="pill pill-orange min-h-[44px] px-5 text-sm">
+            <MagneticButton href={`${base}#contact`} className="pill pill-orange !hidden min-h-[44px] px-5 text-sm sm:!inline-flex">
               Hire me
             </MagneticButton>
             <button

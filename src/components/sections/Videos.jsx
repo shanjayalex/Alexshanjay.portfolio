@@ -16,7 +16,8 @@ export default function Videos() {
   useStaggerIn(ref);
 
   return (
-    <section ref={ref} id="videos" className="relative px-[var(--gutter)] py-24 md:py-32">
+    <section ref={ref} id="work" className="relative px-[var(--gutter)] py-24 md:py-32">
+      <span id="videos" aria-hidden="true" />
       <div className="mx-auto max-w-[1600px]">
         <SectionHeader {...sections.videos} />
 

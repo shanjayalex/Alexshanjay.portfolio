@@ -1,6 +1,6 @@
 // Head tags + JSON-LD for every pre-rendered page (home and the SEO landing
 // pages). Used by vite.config.js (dev) and scripts/prerender.js (build).
-import { faq, profile, seoPages, shorts, showreel, site, socials, videos } from "../data/content.js";
+import { faq, hero, profile, seoPages, shorts, showreel, site, socials, videos } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
 
 const absolute = (path) => new URL(path, site.url).href;
@@ -131,6 +131,8 @@ export function headTags(page) {
     meta({ name: "author", content: profile.name }),
     meta({ name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }),
     { tag: "link", attrs: { rel: "canonical", href: url } },
+    // Home only: the hero poster is the largest thing on the first screen.
+    ...(!page ? [{ tag: "link", attrs: { rel: "preload", as: "image", type: "image/webp", href: hero.poster640, imagesrcset: `${hero.poster640} 640w, ${hero.poster} 1280w`, imagesizes: "(min-width: 1024px) 46vw, 92vw", fetchpriority: "high" } }] : []),
     meta({ property: "og:locale", content: site.locale }),
     meta({ property: "og:site_name", content: `${profile.name} — Video Editor` }),
     meta({ property: "og:type", content: page ? "website" : "profile" }),

@@ -84,6 +84,21 @@ export const sections = {
   contact: { meta: ["Hire Me", "Open for work"], ghost: "Edited with Heart", script: "together", lines: ["Let's make", "something"] },
 };
 
+// First screen. `videoId` plays (with sound) after a click, from youtube-nocookie.com.
+// `clip`: set to a short muted MP4 in /public (e.g. "/media/hero-loop.mp4",
+// 5–10 s, under 1.5 MB) and it loops silently in place of the still frame.
+export const hero = {
+  headline: "Video editor for creators and brands worldwide",
+  subline: "Talking-head videos, Reels, YouTube and ads. Edited in Sri Lanka, delivered online. Monthly plans or one-off edits.",
+  primary: { label: "Build your plan", href: "#plans" },
+  secondary: { label: "Watch the work", href: "#work" },
+  videoId: "sSvYPpXF0Xc",
+  videoTitle: "Talking Head, Kinetic Captions 01",
+  poster: "/images/kinetic-captions-01.webp",
+  poster640: "/images/kinetic-captions-01-640.webp",
+  clip: null,
+};
+
 export const showreel = {
   id: "SAPe_XFSlxg", // swap for a new reel when you cut one (update uploaded + seconds too)
   title: "Showreel 2026 — A Glimpse",

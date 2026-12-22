@@ -1,129 +1,93 @@
 import { useRef } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
-import { designs, heroDesigns as heroDesignIds, profile, sections, videos } from "../../data/content";
+import { FiArrowDown, FiArrowRight } from "react-icons/fi";
+import { hero, profile, videos } from "../../data/content";
 import { useGsap } from "../../hooks/useGsap";
-import { gsap, DESKTOP_MOTION, MOTION, SCRIPT_HIDDEN, SCRIPT_SHOWN } from "../../lib/gsap";
+import { gsap, MOTION } from "../../lib/gsap";
 import { onIntroDone } from "../../lib/intro";
 import { useLightbox } from "../../lib/lightbox";
-import { fitLength } from "../../lib/type";
-import DepthPortrait from "../ui/DepthPortrait";
-import DesignCard from "../ui/DesignCard";
+import HeroPlayer from "../ui/HeroPlayer";
 import MagneticButton from "../ui/MagneticButton";
-import MetaRow from "../ui/MetaRow";
-import StencilTitle from "../ui/StencilTitle";
 import Tray from "../ui/Tray";
 import VideoCard from "../ui/VideoCard";
 
-const copy = sections.hero;
+// Hand-drawn orange underline under "worldwide".
+function Underline() {
+  return (
+    <svg viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-[0.12em] left-0 h-[0.22em] w-full text-orange" aria-hidden="true">
+      <path d="M3 13C60 5 140 3 297 8" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  );
+}
 
+// First screen: what I do (the real <h1>), the two next steps, and one
+// strong edit. On a 375 × 812 phone the headline, the main button and the
+// top of the video all sit above the fold.
 export default function Hero() {
   const ref = useRef(null);
   const { open } = useLightbox();
-  const heroVideos = videos.slice(0, 3);
-  const heroDesigns = heroDesignIds.map((id) => designs.find((d) => d.id === id)).filter(Boolean);
+  const rowVideos = videos.slice(0, 3);
+  const words = hero.headline.split(" ");
+  const last = words.pop();
 
+  // Text stays visible from the first paint (it's the LCP); only the cards ease in.
   useGsap(ref, (mm, el) => {
     mm.add(MOTION, () => {
-      const chars = el.querySelectorAll("[data-title] .char");
       const cards = el.querySelectorAll("[data-card]");
-      gsap.set(chars, { yPercent: 110 });
-      gsap.set("[data-portrait]", { yPercent: 40, clipPath: "inset(100% 0% 0% 0%)" });
-      gsap.set("[data-script]", { clipPath: SCRIPT_HIDDEN });
-      gsap.set(cards, { y: 90, rotate: (i) => (i % 2 ? 4 : -4), autoAlpha: 0 });
-      gsap.set("[data-fade]", { autoAlpha: 0, y: 20 });
-
-      const intro = gsap
-        .timeline({ paused: true })
-        .to(chars, { yPercent: 0, stagger: 0.04, duration: 1.2, ease: "expo.out" })
-        // The portrait rises from behind the baseline, then "refine" writes on over his shoulder.
-        .to("[data-portrait]", { yPercent: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out" }, 0.45)
-        .to("[data-script]", { clipPath: SCRIPT_SHOWN, duration: 1.3, ease: "power2.inOut" }, 1.05)
-        .to(cards, { y: 0, rotate: 0, autoAlpha: 1, stagger: 0.07, duration: 1.2, ease: "expo.out" }, 0.15)
-        .to("[data-fade]", { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.9, ease: "power3.out" }, 0.6);
-
+      gsap.set(cards, { y: 40, autoAlpha: 0 });
+      const intro = gsap.timeline({ paused: true }).to(cards, { y: 0, autoAlpha: 1, stagger: 0.07, duration: 1, ease: "expo.out" });
       return onIntroDone(() => intro.play());
-    });
-
-    mm.add(DESKTOP_MOTION, () => {
-      const scrub = { trigger: el, start: "top top", end: "bottom top", scrub: true };
-      gsap.to("[data-tray-top]", { yPercent: -18, ease: "none", scrollTrigger: scrub });
-      gsap.to("[data-tray-bottom]", { yPercent: 10, ease: "none", scrollTrigger: scrub });
-      gsap.to("[data-title]", { scale: 0.92, ease: "none", scrollTrigger: scrub });
-      // The word (and its masked front copy, which must stay in register) trails the page;
-      // the portrait in DepthPortrait trails less, so he drifts forward out of the type.
-      gsap.to(["[data-back-word]", "[data-front-word]"], { y: () => el.offsetHeight * 0.12, ease: "none", scrollTrigger: { ...scrub, invalidateOnRefresh: true } });
-      gsap.to("[data-script-wrap]", { x: 40, y: -30, rotate: -3, ease: "none", scrollTrigger: scrub });
     });
   });
 
   return (
-    <section ref={ref} id="top" className="relative overflow-x-clip px-[var(--gutter)] pb-20 pt-[calc(var(--nav-h)+36px)] md:pb-28 md:pt-[calc(var(--nav-h)+52px)]">
-      <MetaRow left={copy.meta[0]} right={copy.meta[1]} className="mx-auto max-w-[1600px]" />
-
-      <div data-tray-top className="relative mx-auto mt-8 max-w-[1180px] md:mt-12">
-        <Tray className="swipe-row lg:grid lg:grid-cols-3 lg:gap-5">
-          {heroVideos.map((video, i) => (
-            <VideoCard
-              key={video.id}
-              video={video}
-              number={i + 1}
-              variant="compact"
-              onOpen={() => open({ kind: "video", items: videos, index: i })}
-            />
-          ))}
-        </Tray>
-      </div>
-
-      {/* Centre type stack — ghost script, stencil PORTFOLIO, portrait, masked front copy, orange script, small tag */}
-      <div
-        className="type-stack pointer-events-none relative z-10 mx-auto -mb-[0.1em] mt-[calc(66vw+2.5rem)] max-w-[1600px] text-center md:mt-[max(0.9em,3.5rem)]"
-        style={{ "--len": fitLength(copy.title) }}
-      >
-        <div data-title className="relative origin-center">
-          <span className="ghost-script absolute bottom-[78%] left-1/2 -translate-x-1/2 text-[0.42em]" aria-hidden="true" data-text={copy.ghost} />
-          <div data-back-word className="relative">
-            {/* Decorative word; the page's real <h1> is the line under the trays. */}
-            <StencilTitle as="div" text={copy.title} ring reveal={false} label={`${profile.name} — Video & Design Portfolio`} />
-          </div>
-          <DepthPortrait title={copy.title} />
-          <span data-script-wrap className="absolute bottom-[34%] left-[1%] z-20 inline-block md:bottom-[26%] md:left-[calc(50%+0.48em)]">
-            <span data-script className="script inline-block -rotate-8 px-[0.1em] text-[0.6em]" aria-hidden="true" data-text={copy.script} />
-          </span>
-          <span data-fade className="mono-label absolute bottom-[calc(100%+0.9rem)] right-[2%] hidden text-ink md:inline">
-            <b className="font-bold">{copy.tag}</b>
-          </span>
-        </div>
-      </div>
-
-      <div data-tray-bottom className="relative mx-auto max-w-[1180px]">
-        <Tray className="swipe-row lg:grid lg:grid-cols-3 lg:gap-5">
-          {heroDesigns.map((design, i) => (
-            <DesignCard
-              key={design.id}
-              design={design}
-              index={i}
-              tilt={false}
-              onOpen={() => open({ kind: "image", items: designs, index: designs.indexOf(design) })}
-            />
-          ))}
-        </Tray>
-      </div>
-
-      <div className="mx-auto mt-12 flex max-w-[1180px] flex-col items-start justify-between gap-8 md:mt-16 md:flex-row md:items-end">
-        <div data-fade className="max-w-xl">
-          <h1 className="card-title text-[clamp(1.4rem,2.4vw,2rem)]">{profile.headline}</h1>
-          <p className="mt-2 text-[17px] leading-relaxed md:text-lg">
-            {profile.title} · {profile.role} · {profile.location} <span aria-label="Sri Lanka flag">🇱🇰</span>
+    <section ref={ref} id="top" className="relative px-[var(--gutter)] pb-14 pt-[calc(var(--nav-h)+24px)] md:pb-20 md:pt-[calc(var(--nav-h)+48px)]">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14">
+        <div>
+          <p className="mono-label">
+            <b className="font-bold text-ink">{profile.name}</b> · Remote video editor
           </p>
+          <h1 className="card-title mt-3 text-[clamp(2.1rem,9.4vw,4.2rem)] !leading-[0.98] tracking-[-0.035em]">
+            {words.join(" ")}{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              {last}
+              <Underline />
+            </span>
+          </h1>
+          <p className="mt-4 max-w-xl text-[16px] leading-[1.5] text-ink-2 md:mt-6 md:text-xl">{hero.subline}</p>
+          <div className="mt-5 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
+            <MagneticButton href={hero.primary.href} className="pill pill-orange max-sm:!px-4" data-track="hero_build_plan">
+              {hero.primary.label} <FiArrowRight className="max-[400px]:hidden" />
+            </MagneticButton>
+            <MagneticButton href={hero.secondary.href} className="pill pill-outline max-sm:!px-4">
+              {hero.secondary.label} <FiArrowDown className="max-[400px]:hidden" />
+            </MagneticButton>
+          </div>
         </div>
-        <div data-fade className="flex flex-wrap gap-3">
-          <MagneticButton href="#contact" className="pill pill-orange">
-            Hire me
-          </MagneticButton>
-          <MagneticButton href="#videos" className="pill pill-outline">
-            Watch the work <FiArrowUpRight />
-          </MagneticButton>
-        </div>
+
+        <figure>
+          <Tray className="!p-2 sm:!p-3">
+            <div className="paper-card !rounded-[16px] p-2 sm:p-2.5">
+              <HeroPlayer id={hero.videoId} title={hero.videoTitle} poster={hero.poster} poster640={hero.poster640} clip={hero.clip} />
+            </div>
+          </Tray>
+          <figcaption className="mono-label mt-3 flex justify-between gap-4">
+            <span>
+              <b className="font-bold text-ink">Client work</b> · {hero.videoTitle}
+            </span>
+            <span className="hidden sm:inline">16:9</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-[1400px] md:mt-16">
+        <p className="mono-label mb-3">
+          <b className="font-bold text-ink">Latest edits</b>
+        </p>
+        <Tray className="swipe-row lg:grid lg:grid-cols-3 lg:gap-5">
+          {rowVideos.map((video, i) => (
+            <VideoCard key={video.id} video={video} number={i + 1} variant="compact" onOpen={() => open({ kind: "video", items: videos, index: i })} />
+          ))}
+        </Tray>
       </div>
     </section>
   );

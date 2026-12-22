@@ -639,6 +639,36 @@ a {
   background: repeating-linear-gradient(-55deg, var(--ink) 0 22px, var(--paper-2) 22px 44px);
 }
 
+/* The slate runs on CSS alone: clap at 0.3s, sheet lifts at 0.55s, gone by 0.95s. */
+[data-preloader] {
+  animation: preloader-gone 0s linear 0.95s forwards;
+}
+[data-preloader] [data-sheet] {
+  animation: sheet-lift 0.4s cubic-bezier(0.7, 0, 0.3, 1) 0.55s forwards;
+}
+[data-preloader] [data-stick] {
+  transform: rotate(-25deg);
+  animation: stick-clap 0.14s cubic-bezier(0.6, 0, 1, 1) 0.18s forwards;
+}
+.intro-seen [data-preloader] {
+  display: none;
+}
+@keyframes preloader-gone {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes sheet-lift {
+  to {
+    transform: translateY(-112%);
+  }
+}
+@keyframes stick-clap {
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 /* ── Journey film frames ──────────────────────────────────── */
 .film-frame {
   position: relative;

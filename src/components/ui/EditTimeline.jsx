@@ -7,7 +7,7 @@ import { scrollToTarget } from "../../lib/scroll";
 // sections in between (Services, FAQ) belong to the clip before them.
 const CLIPS = [
   { id: "reel", label: "Showreel" },
-  { id: "videos", label: "Videos" },
+  { id: "work", label: "Work" },
   { id: "shorts", label: "Shorts" },
   { id: "design", label: "Design" },
   { id: "about", label: "About" },
