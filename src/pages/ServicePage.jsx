@@ -110,6 +110,9 @@ export default function ServicePage({ page }) {
                     <MagneticButton href={profile.whatsapp} target="_blank" rel="noreferrer" className="pill pill-orange">
                       WhatsApp {profile.phone} <FiArrowUpRight />
                     </MagneticButton>
+                    <MagneticButton href={page.plan ? `/?builder=1&plan=${page.plan}#plans` : "/#plans"} className="pill pill-outline">
+                      Build your plan <FiArrowUpRight />
+                    </MagneticButton>
                     <MagneticButton href="#work" className="pill pill-outline">
                       See the work
                     </MagneticButton>
@@ -154,7 +157,7 @@ export default function ServicePage({ page }) {
                 </Heading>
                 <Work ids={page.work} />
                 <p className="mt-6">
-                  <a href="/#videos" className="font-bold text-ink underline decoration-orange decoration-2 underline-offset-4">
+                  <a href="/#work" className="font-bold text-ink underline decoration-orange decoration-2 underline-offset-4">
                     See the full portfolio
                   </a>
                 </p>

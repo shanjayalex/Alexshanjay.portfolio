@@ -4,7 +4,6 @@ import { archive, designs, sections, shorts, videos, work, WORK_FIRST, workFilte
 import { useStaggerIn } from "../../hooks/useStaggerIn";
 import { ScrollTrigger } from "../../lib/gsap";
 import { useLightbox } from "../../lib/lightbox";
-import { track } from "../../lib/track";
 import DesignCard from "../ui/DesignCard";
 import SectionHeader from "../ui/SectionHeader";
 import ShortCard from "../ui/ShortCard";
@@ -62,7 +61,6 @@ export default function Work() {
 
   function play(group, i) {
     const items = group.entries.map((e) => e.item);
-    if (group.kind !== "image") track("video_play", { id: items[i].id, title: items[i].title, place: "work" });
     open({ kind: group.kind, items, index: i });
   }
 

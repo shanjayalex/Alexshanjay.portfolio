@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiX } from "react-icons/fi";
 import { LightboxContext } from "../../lib/lightbox";
 import { lockScroll, unlockScroll } from "../../lib/scroll";
+import { track } from "../../lib/track";
 import { embed, watchUrl } from "../../lib/youtube";
 import PosterPlaceholder from "./PosterPlaceholder";
 
@@ -56,6 +57,7 @@ export default function LightboxProvider({ children }) {
 
   const open = useCallback(({ kind, items, index = 0 }) => {
     returnFocus.current = document.activeElement;
+    if (kind !== "image") track("video_play", { id: items[index]?.id, title: items[index]?.title, page: location.pathname });
     setState({ kind, items, index });
   }, []);
 

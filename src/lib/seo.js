@@ -1,6 +1,6 @@
 // Head tags + JSON-LD for every pre-rendered page (home and the SEO landing
 // pages). Used by vite.config.js (dev) and scripts/prerender.js (build).
-import { faq, hero, profile, seoPages, shorts, site, socials, videos } from "../data/content.js";
+import { faq, hero, profile, seoPages, shorts, site, socials, videos, work, WORK_FIRST } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
 import { CURRENCY, PLANS, PRICE_LIST, PRICES } from "../data/pricing.ts";
 
@@ -23,11 +23,17 @@ const allVideos = [
 
 const isoDuration = (s) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ""}${s % 60}S`;
 
+const didFor = (vid) => work.find((w) => w.id === vid)?.did;
+// Home: only videos a visitor sees without pressing "Show more" (hero, latest
+// edits, first Work cards), so the schema matches the visible page.
+const homeVideoIds = [...new Set([hero.videoId, ...videos.slice(0, 3).map((v) => v.id), ...work.slice(0, WORK_FIRST).map((w) => w.id)])];
+
 function videoObject(v) {
+  const did = didFor(v.id);
   return {
     "@type": "VideoObject",
     name: v.title,
-    description: `${v.title} — ${v.category.toLowerCase()} video edited by ${profile.name}, video editor in Sri Lanka.`,
+    description: `${v.title}${did ? `: ${did.toLowerCase()}` : ""}. Edited by ${profile.name}, remote video editor.`,
     thumbnailUrl: thumb(v.id, v.vertical),
     ...(v.uploaded && { uploadDate: v.uploaded }),
     ...(v.seconds && { duration: isoDuration(v.seconds) }),
@@ -111,7 +117,8 @@ export function structuredData(page) {
   };
 
   if (!page) {
-    return { "@context": "https://schema.org", "@graph": [person, editing, website, webPage, faqPage(faq, absolute("/")), ...allVideos.map(videoObject)] };
+    const shown = homeVideoIds.map((vid) => allVideos.find((v) => v.id === vid)).filter(Boolean);
+    return { "@context": "https://schema.org", "@graph": [person, editing, website, webPage, faqPage(faq, absolute("/")), ...shown.map(videoObject)] };
   }
 
   const breadcrumb = {
@@ -132,9 +139,7 @@ export function structuredData(page) {
     provider: { "@id": id("person") },
     areaServed: areaFor(page),
     ...(page.prices && { offers: usdOffers(page.prices, page.plan) }),
-    ...(!page.prices && page.pricing && {
-      offers: page.pricing.map((p) => ({ "@type": "Offer", name: p.name, description: p.price, priceCurrency: "LKR" })),
-    }),
+    // LKR rows are "from Rs. …" text, not exact prices, so they stay out of the schema.
   };
   const work = page.work.map((vid) => allVideos.find((v) => v.id === vid)).filter(Boolean);
   return { "@context": "https://schema.org", "@graph": [person, website, webPage, breadcrumb, service, faqPage(page.faq, url), ...work.map(videoObject)] };
@@ -163,13 +168,13 @@ export function headTags(page) {
     meta({ property: "og:image", content: absolute(site.ogImage) }),
     meta({ property: "og:image:width", content: "1200" }),
     meta({ property: "og:image:height", content: "630" }),
-    meta({ property: "og:image:alt", content: `${profile.name} — video editor in Sri Lanka` }),
+    meta({ property: "og:image:alt", content: `${profile.name} — video editor for creators and brands worldwide` }),
     meta({ name: "twitter:card", content: "summary_large_image" }),
     meta({ name: "twitter:title", content: title }),
     meta({ name: "twitter:description", content: description }),
     meta({ name: "twitter:image", content: absolute(site.ogImage) }),
-    meta({ name: "geo.region", content: site.geo.region }),
-    meta({ name: "geo.placename", content: site.geo.placename }),
+    // Geo tags only on the Sri Lanka pages; the rest serve clients anywhere.
+    ...(page?.local ? [meta({ name: "geo.region", content: site.geo.region }), meta({ name: "geo.placename", content: site.geo.placename })] : []),
     { tag: "link", attrs: { rel: "alternate", type: "text/plain", title: "LLM summary", href: absolute("/llms.txt") } },
     { tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(structuredData(page)).replaceAll("<", "\\u003c") },
   ];

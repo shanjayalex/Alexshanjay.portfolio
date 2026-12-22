@@ -7,21 +7,21 @@
 
 export const site = {
   url: "https://www.alexshanjay.live/",
-  // Home page <title> and meta description — written for "video editor in Sri Lanka" searches.
-  title: "Video Editor in Sri Lanka — Alex Shanjay | Editing & Video Shoots",
+  // Home page <title> and meta description — written for clients abroad.
+  title: "Alex Shanjay | Video Editor for Creators & Brands Worldwide",
   description:
-    "Hire Alex Shanjay, a video editor in Sri Lanka (Colombo & Jaffna): Reels & Shorts editing, YouTube videos, brand films, ads, colour grading and colour grading. Remote editing for creators and brands worldwide.",
+    "Remote video editor for talking-head videos, Reels, YouTube and ads. Choose a monthly editing plan or build your own and get an instant estimate.",
   ogImage: "/og.jpg",
   updated: "2026",
-  lastmod: "2026-12-10", // sitemap date — bump when content changes
-  locale: "en_LK",
+  lastmod: "2026-12-23", // sitemap date — bump when content changes
+  locale: "en_GB",
   geo: { region: "LK-41", placename: "Jaffna" },
   // Summary shown to AI answer engines (rendered in About + JSON-LD).
   summary:
     "Alex Shanjay is a video editor and graphic designer based in Colombo, Sri Lanka. He is a Video Editor at The Coconut Island UK and edits remotely for creators and brands worldwide.",
   summaryMore:
-    "He creates reels, brand films, cinematic edits, Instagram Reels and YouTube Shorts, motion graphics, colour grading and social-media design for restaurants, hotels, salons, retail brands, product businesses and creators — islandwide in Sri Lanka and remotely worldwide.",
-  knowsAbout: ["Video editing", "Video production", "Videography", "Instagram Reels", "YouTube Shorts", "YouTube video editing", "Brand films", "Promotional videos", "Motion graphics", "Colour grading", "Graphic design", "Social media content"],
+    "He edits talking-head videos, Instagram Reels and YouTube Shorts, YouTube videos and ads, with captions, motion graphics and colour grading, for creators and brands worldwide. Monthly editing plans start at $199.",
+  knowsAbout: ["Video editing", "Talking-head video editing", "Video production", "Videography", "Instagram Reels", "YouTube Shorts", "YouTube video editing", "Brand films", "Promotional videos", "Motion graphics", "Colour grading", "Graphic design", "Social media content"],
 };
 
 export const profile = {
@@ -377,7 +377,7 @@ export const journey = [
     kind: "Experience",
     text: "Social posts, banners and campaign assets with a consistent visual identity.",
   },
-  { year: "2022–26", role: "HND in Software Engineering", org: "ESOFT Metro Campus", kind: "Education", text: "Before that: Diploma in Information Technology (ESOFT, 2023–24) and G.C.E. Ordinary Level (Manipay Hindu College, 2022–23)." },
+  { year: "2024–26", role: "HND in Software Engineering", org: "ESOFT Metro Campus", kind: "Education", text: "Before that: Diploma in Information Technology (ESOFT, 2023–24) and G.C.E. Ordinary Level (Manipay Hindu College, 2022–23)." },
 ];
 
 export const services = [
@@ -647,6 +647,103 @@ export const seoPages = [
       { q: "Do you edit TikToks and YouTube Shorts too?", a: "Yes — the same vertical edit works for Instagram Reels, TikTok and YouTube Shorts, and I can deliver a version for each." },
       { q: "Can you add captions and music?", a: "Yes. Captions, text animation, music and sound design are part of every Reel edit." },
       { q: "How fast can I get a Reel?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+    ],
+  },
+  {
+    slug: "monthly-video-editing",
+    headline: "Monthly video editing plans for creators and brands",
+    nav: "Monthly video editing",
+    title: "Monthly Video Editing Plans | From $199/month | Alex Shanjay",
+    description:
+      "Monthly video editing for Reels, Shorts, talking-head and YouTube videos. Plans from $199 a month, or build your own and get an instant estimate. Remote, worldwide.",
+    kicker: ["Monthly", "Plans"],
+    h1: "Monthly\nEditing",
+    script: "every month",
+    lead: "Post every week without editing every week. You send footage, I send back finished videos, ready to post. One editor, one price a month.",
+    body: [
+      "Pick a plan with a fixed number of videos each month: Starter ($199, 4 clean Reels or Shorts), Growth ($599, 8 premium Reels or Shorts and 1 YouTube video) or Pro ($999, 12 premium Reels or Shorts, 2 YouTube videos and 2 thumbnails). Or build your own plan and see the price straight away.",
+      "Plans run for at least 3 months, so I can learn your style and keep it the same from video to video. After that, you can change or stop any time with notice before the next month.",
+    ],
+    points: [
+      { title: "A fixed number of videos", text: "You know what you get each month and what it costs. Need more one month? Just ask." },
+      { title: "10% off with 4+ videos", text: "Monthly plans with 4 or more videos get 10% off the one-off price." },
+      { title: "Same style every time", text: "Your captions, fonts, colours and pacing stay the same, so your feed looks like one brand." },
+      { title: "2 revision rounds per video", text: "Every video includes 2 rounds of changes. Extra rounds are $15 per video." },
+    ],
+    prices: ["shortClean", "shortPremium", "youtube", "thumbnail", "extraRevision"],
+    plan: "growth",
+    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "7GY0YMo1hcY"],
+    serviceType: "Monthly video editing",
+    faq: [
+      { q: "How do monthly editing plans work?", a: "You choose a plan with a set number of videos per month. You send footage when it's ready, and I deliver each video in 5–7 working days with 2 revision rounds included." },
+      { q: "How much is a monthly plan?", a: "Starter is $199 a month, Growth $599 and Pro $999. You can also build your own plan; monthly plans with 4 or more videos get 10% off. I can quote in your currency." },
+      { q: "Is there a minimum term?", a: "Yes. Plans run for at least 3 months. After that, you can change or stop any time with notice before the next month." },
+      { q: "What if I need more videos one month?", a: "Tell me what you need and I'll quote the extra videos, or we change your plan for the next month." },
+      { q: "How do I pay?", a: "A 50% advance confirms the booking. I send the payment details with your quote." },
+    ],
+  },
+  {
+    slug: "talking-head-video-editing",
+    headline: "Talking-head video editing with captions that keep people watching",
+    nav: "Talking-head video editing",
+    title: "Talking-Head Video Editing | Captions, Cuts & B-roll | Alex Shanjay",
+    description:
+      "Talking-head video editing for creators, coaches and brands: tight cuts, animated captions, B-roll and sound. Reels from $35, YouTube videos from $150. Remote, worldwide.",
+    kicker: ["Talking head", "Captions"],
+    h1: "Talking\nHead",
+    script: "on camera",
+    lead: "You talk to the camera. I cut the pauses, add animated captions, B-roll, music and sound, and send back a video people watch to the end.",
+    body: [
+      "Talking-head videos live or die on pacing. I remove the gaps and repeats, keep the strongest line first, and use captions, zooms and simple graphics to keep the eye moving. You get a vertical cut for Reels and Shorts, a 16:9 cut for YouTube, or both.",
+    ],
+    points: [
+      { title: "Tight cuts", text: "Pauses, repeats and filler words removed, so every second earns its place." },
+      { title: "Animated captions", text: "Kinetic captions in your fonts and colours that read well on a phone, with sound on or off." },
+      { title: "B-roll and graphics", text: "Cutaways, zooms, simple graphics and sound effects to keep the video moving." },
+      { title: "Vertical and 16:9", text: "9:16 for Reels, TikTok and Shorts, 16:9 for YouTube. Extra formats are $10 each." },
+    ],
+    prices: ["shortClean", "shortPremium", "youtube", "youtubeExtra", "extraFormat"],
+    plan: "starter",
+    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "W0lmjEmC9Aw", "7GY0YMo1hcY", "hFik9pH9eMk"],
+    serviceType: "Talking-head video editing",
+    faq: [
+      { q: "What is talking-head video editing?", a: "Editing videos where a person speaks to the camera: cutting pauses and mistakes, adding captions, B-roll, music and sound, and shaping the video so viewers keep watching." },
+      { q: "How much does talking-head editing cost?", a: "A Reel or Short is $35 for a clean edit or $60 for a premium edit with animated text and motion graphics. A YouTube video up to 10 minutes is $150. I can quote in your currency." },
+      { q: "Can you add animated captions?", a: "Yes. Captions are part of every edit. Premium edits get animated, kinetic captions like the examples on this page." },
+      { q: "Can I send raw footage with mistakes in it?", a: "Yes. Send the full recording. I cut out the mistakes, repeats and long pauses." },
+      { q: "How long does it take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+    ],
+  },
+  {
+    slug: "youtube-video-editing",
+    headline: "YouTube video editing for creators and brands",
+    nav: "YouTube video editing",
+    title: "YouTube Video Editing | From $150 a Video | Alex Shanjay",
+    description:
+      "YouTube video editing with structure, pacing, captions, B-roll, music and thumbnails. From $150 for up to 10 minutes. Monthly plans available. Remote, worldwide.",
+    kicker: ["YouTube", "16:9"],
+    h1: "YouTube\nEditing",
+    script: "subscribe",
+    lead: "Send me your recording and notes. I shape it into a YouTube video with a clear start, steady pacing and a reason to keep watching.",
+    body: [
+      "Each YouTube edit includes cutting and structure, captions or on-screen text, B-roll, music, sound clean-up and colour correction. Add a thumbnail for $15, and turn the best moments into Shorts with a monthly plan.",
+    ],
+    points: [
+      { title: "Structure and pacing", text: "A strong opening, no dead air, and chapters that flow into each other." },
+      { title: "Text and B-roll", text: "On-screen text, captions, cutaways and simple graphics where they help." },
+      { title: "Sound and colour", text: "Music, sound clean-up and colour correction, so it looks and sounds finished." },
+      { title: "Thumbnails and Shorts", text: "Thumbnails for $15 each. Plans like Pro include YouTube videos, Shorts and thumbnails together." },
+    ],
+    prices: ["youtube", "youtubeExtra", "thumbnail", "shortPremium", "extraRevision"],
+    plan: "pro",
+    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "4RAcnMVzvyg", "dRpsjFcXw-g"],
+    serviceType: "YouTube video editing",
+    faq: [
+      { q: "How much does YouTube video editing cost?", a: "$150 for up to 10 finished minutes, plus $40 for each extra 5 minutes. A thumbnail is $15. I can quote in your currency." },
+      { q: "What's included in a YouTube edit?", a: "Cutting and structure, captions or on-screen text, B-roll, music, sound clean-up, colour correction and 2 revision rounds." },
+      { q: "Can you also make Shorts from my videos?", a: "Yes. Add Shorts in the plan builder, or choose a monthly plan like Growth or Pro that includes both." },
+      { q: "How long does a YouTube edit take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+      { q: "How do I send my footage?", a: "Share a link from Google Drive, Dropbox or WeTransfer. Add your notes, any B-roll, logos and music you want used." },
     ],
   },
 ];

@@ -19,4 +19,13 @@ for (const route of routes) {
   await writeFile(file, html);
   console.log(`prerender: ${route} → ${(html.length / 1024).toFixed(1)} kB`);
 }
+
+// sitemap.xml from the same route list, so a new page can't be forgotten.
+const { site } = await import(pathToFileURL(resolve("src/data/content.js")).href);
+const urls = routes
+  .map((route) => `  <url>\n    <loc>${new URL(route, site.url).href}</loc>\n    <lastmod>${site.lastmod}</lastmod>\n    <priority>${route === "/" ? "1.0" : "0.8"}</priority>\n  </url>`)
+  .join("\n");
+await writeFile(resolve("dist/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+console.log(`prerender: sitemap.xml → ${routes.length} URLs`);
+
 await rm(resolve("dist-ssr"), { recursive: true, force: true });

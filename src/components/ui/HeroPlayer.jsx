@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FiPlay, FiVolume2 } from "react-icons/fi";
+import { track } from "../../lib/track";
 import { embed } from "../../lib/youtube";
 
 // First-screen player. Shows a still frame (or a short muted loop when
@@ -10,6 +11,7 @@ export default function HeroPlayer({ id, title, poster, poster640, clip, onPlay 
 
   function play() {
     setPlaying(true);
+    track("video_play", { id, title, page: location.pathname, place: "hero" });
     onPlay?.();
   }
 
