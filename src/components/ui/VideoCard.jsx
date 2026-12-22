@@ -57,9 +57,10 @@ export default function VideoCard({ video, number, onOpen, variant = "default", 
         {video.title}
       </span>
 
+      {!compact && video.did && <span className="mt-1.5 block text-[15px] leading-snug text-ink-2">{video.did}</span>}
       {!compact && (
         <span className="mt-3 flex items-center gap-2">
-          <span className={`chip ${number % 2 ? "" : "is-orange"}`}>{video.category}</span>
+          <span className="chip">{video.category}</span>
         </span>
       )}
     </button>

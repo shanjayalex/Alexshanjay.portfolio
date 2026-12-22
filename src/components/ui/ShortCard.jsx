@@ -24,14 +24,14 @@ function StatusBar() {
 }
 
 // 9:16 Reel-style card with a phone status bar.
-export default function ShortCard({ short, number, onOpen }) {
+export default function ShortCard({ short, number, onOpen, fluid = false }) {
   return (
     <button
       type="button"
       onClick={onOpen}
       data-cursor="play"
       data-card
-      className="paper-card is-interactive group w-[68vw] shrink-0 p-2.5 text-left sm:w-[44vw] md:w-[clamp(220px,20vw,300px)]"
+      className={`paper-card is-interactive group p-2 text-left sm:p-2.5 ${fluid ? "w-full" : "w-[68vw] shrink-0 sm:w-[44vw] md:w-[clamp(220px,20vw,300px)]"}`}
       aria-label={`Play ${short.title}`}
     >
       <span className="thumb-zoom relative block aspect-[9/16] overflow-hidden rounded-[14px] bg-ink">
@@ -48,9 +48,9 @@ export default function ShortCard({ short, number, onOpen }) {
           </span>
         </span>
       </span>
-      <span className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
-        <span className="card-title truncate text-base">{short.title}</span>
-        <span className="chip is-orange">{short.category}</span>
+      <span className="block px-1 pb-1 pt-3">
+        <span className="card-title line-clamp-2 block text-[15px] md:text-base">{short.title}</span>
+        {short.did && <span className="mt-1 block text-[13px] leading-snug text-ink-2 md:text-sm">{short.did}</span>}
       </span>
     </button>
   );

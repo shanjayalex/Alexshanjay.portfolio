@@ -6,10 +6,8 @@ import { scrollToTarget } from "../../lib/scroll";
 // V1 clips, in page order. Each clip runs until the next one starts, so
 // sections in between (Services, FAQ) belong to the clip before them.
 const CLIPS = [
-  { id: "reel", label: "Showreel" },
   { id: "work", label: "Work" },
-  { id: "shorts", label: "Shorts" },
-  { id: "design", label: "Design" },
+  { id: "services", label: "Services" },
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },

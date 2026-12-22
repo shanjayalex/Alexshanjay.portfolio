@@ -9,10 +9,7 @@ import Preloader from "./components/sections/Preloader";
 import Nav from "./components/sections/Nav";
 import Hero from "./components/sections/Hero";
 import CreditsBand from "./components/ui/CreditsBand";
-import Showreel from "./components/sections/Showreel";
-import Videos from "./components/sections/Videos";
-import Shorts from "./components/sections/Shorts";
-import Design from "./components/sections/Design";
+import Work from "./components/sections/Work";
 import Services from "./components/sections/Services";
 import About from "./components/sections/About";
 import Journey from "./components/sections/Journey";
@@ -49,10 +46,7 @@ export default function App() {
         <main className="overflow-x-clip">
           <Hero />
           <CreditsBand />
-          <Showreel />
-          <Videos />
-          <Shorts />
-          <Design />
+          <Work />
           <Services />
           <About />
           <Journey />

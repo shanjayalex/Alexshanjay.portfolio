@@ -38,7 +38,8 @@ export default function DesignCard({ design, index, onOpen, tilt = true }) {
       <span className="flex flex-wrap items-end justify-between gap-x-2 gap-y-1 px-1 pb-0.5 pt-3">
         <span className="min-w-0">
           <span className="card-title line-clamp-2 block text-[15px] md:text-base">{design.title}</span>
-          <span className="mono-label mt-0.5 flex items-center gap-2">
+          {design.did && <span className="mt-0.5 block text-[13px] leading-snug text-ink-2 md:text-sm">{design.did}</span>}
+          <span className="mono-label mt-1 flex items-center gap-2">
             {design.category}
             {design.concept && <span className="rounded-full border border-ink/25 px-1.5 py-px text-[9px] tracking-[0.14em]">Concept</span>}
           </span>

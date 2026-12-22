@@ -62,9 +62,7 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { label: "Videos", href: "#videos" },
-  { label: "Shorts", href: "#shorts" },
-  { label: "Design", href: "#design" },
+  { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -73,10 +71,7 @@ export const navLinks = [
 // Words used by the recurring typographic header on each section.
 export const sections = {
   hero: { meta: ["Built to Inspire", "Updated 2026"], ghost: "Edited with Heart", script: "refine", title: "Portfolio", tag: "Video & Design" },
-  reel: { script: "glimpse", title: "Showreel", tag: "Play the reel" },
-  videos: { meta: ["Long-form", "Episodes"], ghost: "Edited with Heart", script: "motion", title: "Videos", tag: "16:9 · Edits" },
-  shorts: { meta: ["Vertical", "9:16"], ghost: "Made for the scroll", script: "stories", title: "Shorts", tag: "Shorts & Reels" },
-  design: { meta: ["Print & Social", "1:1"], ghost: "Built with Heart", script: "crafted", title: "Design", tag: "Graphic Work" },
+  work: { meta: ["Selected work", "2023 — 2026"], ghost: "Edited with Heart", script: "motion", title: "Work", tag: "Pick what you need" },
   about: { meta: ["The Editor", "Since 2023"], ghost: "Built with Heart", script: "hello", title: "About", tag: "Skills & Tools" },
   journey: { meta: ["Experience", "Education"], ghost: "Step by step", script: "path", title: "Journey", tag: "2022 — 2026" },
   services: { meta: ["What I do", "Rates in LKR"], ghost: "Built with Heart", script: "offer", title: "Services", tag: "Edit · Motion · Design" },
@@ -99,19 +94,6 @@ export const hero = {
   clip: null,
 };
 
-export const showreel = {
-  id: "SAPe_XFSlxg", // swap for a new reel when you cut one (update uploaded + seconds too)
-  title: "Showreel 2026 — A Glimpse",
-  uploaded: "2026-10-12T14:33:25-07:00",
-  seconds: 19,
-  // Lines from the reel itself, used around the player.
-  intro: "I'm Alex Shanjay — here's a glimpse of what I create.",
-  outro: "Let's create something extraordinary.",
-  // "Glimpse" strip: YouTube's three auto-frames (roughly ¼, ½ and ¾ through).
-  frames: [1, 2, 3],
-  // YouTube only has a low-res thumbnail for this reel; its title card matches the site's share image.
-  poster: "/og.jpg",
-};
 
 // Titles below come from the YouTube upload names — [EDIT] polish if you like.
 // `uploaded` / `seconds` come from YouTube and feed the VideoObject schema
@@ -139,6 +121,7 @@ export const videos = [
   { id: "O1MLFrXW_3Y", title: "Nallur — Festival Cut", category: "Cinematic", year: 2026, uploaded: "2026-09-25T14:22:45-07:00", seconds: 42 },
   { id: "VnaE8Qpd1GI", title: "Birthday Reel — Vol. 01", category: "Event Edit", year: 2026, uploaded: "2026-09-25T14:18:27-07:00", seconds: 34 },
   { id: "-jZy4vw_PzM", title: "Birthday Reel — Vol. 02", category: "Event Edit", year: 2026, uploaded: "2026-09-25T14:20:36-07:00", seconds: 18 },
+  { id: "SAPe_XFSlxg", title: "Showreel 2026 — A Glimpse", category: "Showreel", year: 2026, uploaded: "2026-10-12T14:33:25-07:00", seconds: 19 },
   { id: "QYIsp8kohJc", title: "Birthday Reel — Vol. 03", category: "Event Edit", year: 2026, uploaded: "2026-09-25T14:21:27-07:00", seconds: 60 },
 ];
 
@@ -170,6 +153,87 @@ export const archive = [
   { id: "gOilug_Zn8I", title: "Restaurant Edit", category: "Social Content" },
   { id: "GZD6bOdMoQI", title: "Promotional Video", category: "Video Editing" },
   { id: "yBrnS6HTHUQ", title: "Gym Edit", category: "Motion Graphics" },
+];
+
+// ─── Work: one list, filtered by what clients buy ──────────────
+// Items point at the ids in `videos`, `shorts`, `designs` and `archive`.
+// The order is the order on the page: the first 8 show straight away,
+// the rest sit behind "Show more" (each filter also shows its first 8).
+// `did`: one line on what I did. [EDIT] Lines marked "draft" were written
+// from the title only. Check them and change what is wrong.
+export const workFilters = ["All", "Talking head", "Reels & Shorts", "Ads & product", "Real estate", "Motion & typography", "Cinematic", "Design"];
+export const WORK_FIRST = 8;
+
+const TH = "Talking head";
+const RS = "Reels & Shorts";
+const AD = "Ads & product";
+const RE = "Real estate";
+const MT = "Motion & typography";
+const CI = "Cinematic";
+const DE = "Design";
+
+export const work = [
+  // New client work
+  { id: "sSvYPpXF0Xc", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
+  { id: "9ltcwxqqt4o", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
+  // Product ads
+  { id: "k8ilFbrGgGQ", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
+  { id: "vpLkwCO7nB8", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
+  // Real estate
+  { id: "NRxfKfkg7MA", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
+  // Talking head
+  { id: "7GY0YMo1hcY", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
+  // Typography
+  { id: "WlSZxBbZzMw", filters: [MT], did: "Kinetic typography" }, // draft
+  // Cinematic
+  { id: "d6naENjo1Jo", filters: [CI], did: "Cinematic cut, colour grade, sound design" }, // draft
+
+  // ── Behind "Show more" ──
+  { id: "ewZIMDq8YyI", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
+  { id: "hFik9pH9eMk", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
+  { id: "W0lmjEmC9Aw", filters: [TH, MT], did: "Animated talking head with kinetic captions" },
+  { id: "FE2bpUpP7DA", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
+  { id: "wvOW2gVi9sk", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
+  { id: "DbFmiYm_jmk", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
+  { id: "vKySIb66TRs", filters: [RS, AD], did: "Restaurant ad: food shots, pacing, music" }, // draft
+  { id: "p_iU9eUdJz8", filters: [MT], did: "3D text animation" },
+  { id: "vi1f4ZoZZCM", filters: [MT], did: "Kinetic typography" }, // draft
+  { id: "Ekpb0qtH9YU", filters: [MT, CI], did: "Animated title intro" },
+  { id: "rpVljlnqezc", filters: [RS], did: "Instagram Reel: cut, captions, music" }, // draft
+  { id: "4RAcnMVzvyg", filters: [MT], did: "YouTube edit: cuts, text animation" }, // draft
+  { id: "dRpsjFcXw-g", filters: [MT], did: "Before / after of a Premiere Pro edit" },
+  { id: "oLNeoaWaiGk", filters: [CI], did: "Cinematic cut and colour" }, // draft
+  { id: "mU3a-WvqPUw", filters: [CI], did: "Colour grade" },
+  { id: "cweW-gqb8qY", filters: [CI], did: "Cinematic cut and colour" }, // draft
+  { id: "9MivAGI4SgQ", filters: [CI], did: "Cinematic cut and colour" }, // draft
+  { id: "WOBtJHS2HF4", filters: [CI], did: "Action edit with VFX" },
+  { id: "SAPe_XFSlxg", filters: [CI], did: "Showreel: a glimpse of my work" },
+  { id: "coconut-island-free-fry", filters: [DE, AD], did: "Story ad design" },
+  { id: "coconut-island-october-unpacked", filters: [DE, AD], did: "Campaign poster" },
+  { id: "nescafe-gold-collection", filters: [DE, AD], did: "Concept product ad" },
+  { id: "barista-slow-mornings", filters: [DE], did: "Concept café poster" },
+  { id: "nescafe-aroma", filters: [DE, AD], did: "Concept story ad" },
+  { id: "barista-made-for-you", filters: [DE], did: "Concept promo poster" },
+  // Older personal edits, last
+  { id: "_zKvcEZlW2I", filters: [CI], did: "Story edit cut to music" }, // draft
+  { id: "O1MLFrXW_3Y", filters: [CI], did: "Festival cut" }, // draft
+  { id: "MHhFXs4WJJQ", filters: [CI], did: "Festival edit" }, // draft
+  { id: "VnaE8Qpd1GI", filters: [], did: "Birthday reel cut to music" }, // draft
+  { id: "-jZy4vw_PzM", filters: [], did: "Birthday reel cut to music" }, // draft
+  { id: "QYIsp8kohJc", filters: [], did: "Birthday reel cut to music" }, // draft
+  // Archive (2023–2025)
+  { id: "DAAUznDyUCI", filters: [MT], did: "3D lyrics animation" },
+  { id: "edIdbprvCqk", filters: [AD], did: "Brand campaign edit" },
+  { id: "81nFr4PUqV4", filters: [AD], did: "Restaurant promo" },
+  { id: "ds1bUCDzdPU", filters: [MT], did: "Brand reel with motion graphics" },
+  { id: "qj3VsmlQFlI", filters: [MT], did: "Motion graphics" },
+  { id: "1ZUUz93QlVs", filters: [CI], did: "Colour grade" },
+  { id: "64OkUl-1k3s", filters: [CI], did: "Visual effects" },
+  { id: "vlrc5nGsHw4", filters: [CI], did: "Storytelling edit" },
+  { id: "EyiSXQfPhu4", filters: [AD], did: "Food & restaurant content" },
+  { id: "gOilug_Zn8I", filters: [AD], did: "Restaurant edit" },
+  { id: "GZD6bOdMoQI", filters: [AD], did: "Promotional video" },
+  { id: "yBrnS6HTHUQ", filters: [MT], did: "Gym edit with motion graphics" },
 ];
 
 export const designFilters = ["All", "Restaurant", "Product Ads", "Café"];

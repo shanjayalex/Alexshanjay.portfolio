@@ -1,6 +1,6 @@
 // Head tags + JSON-LD for every pre-rendered page (home and the SEO landing
 // pages). Used by vite.config.js (dev) and scripts/prerender.js (build).
-import { faq, hero, profile, seoPages, shorts, showreel, site, socials, videos } from "../data/content.js";
+import { faq, hero, profile, seoPages, shorts, site, socials, videos } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
 
 const absolute = (path) => new URL(path, site.url).href;
@@ -16,7 +16,6 @@ const sriLanka = { "@type": "Country", name: "Sri Lanka" };
 const areaFor = (page) => (page?.local ? [sriLanka] : [worldwide]);
 
 const allVideos = [
-  { ...showreel, category: "Showreel", vertical: false },
   ...videos.map((v) => ({ ...v, vertical: false })),
   ...shorts.map((v) => ({ ...v, vertical: true })),
 ];
