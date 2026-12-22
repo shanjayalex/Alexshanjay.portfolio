@@ -1,8 +1,8 @@
 import { MotionConfig } from "framer-motion";
 import { FiArrowUpRight, FiLinkedin } from "react-icons/fi";
-import { packages, process, profile, seoPages, shorts, socials, videos } from "../data/content";
+import { articleIndexes } from "../data/articles";
+import { packages, process, profile, seoPages, socials } from "../data/content";
 import { INCLUDED, PLANS, PRICE_LIST, PRICES, usd } from "../data/pricing.ts";
-import { useLightbox } from "../lib/lightbox";
 import { fitLength } from "../lib/type";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/sections/Footer";
@@ -11,40 +11,15 @@ import LightboxProvider from "../components/ui/Lightbox";
 import MagneticButton from "../components/ui/MagneticButton";
 import MetaRow from "../components/ui/MetaRow";
 import ScriptWord from "../components/ui/ScriptWord";
-import ShortCard from "../components/ui/ShortCard";
 import StencilTitle from "../components/ui/StencilTitle";
 import Tray from "../components/ui/Tray";
-import VideoCard from "../components/ui/VideoCard";
+import WorkGrid from "../components/ui/WorkGrid";
 import WhatsAppFab from "../components/ui/WhatsAppFab";
 
 const rupees = (n) => `Rs. ${n.toLocaleString("en-US")}`;
 const linkedin = socials.find((s) => s.label === "LinkedIn")?.href;
 
-function Work({ ids }) {
-  const { open } = useLightbox();
-  const long = ids.map((id) => videos.find((v) => v.id === id)).filter(Boolean);
-  const vertical = ids.map((id) => shorts.find((v) => v.id === id)).filter(Boolean);
-  return (
-    <div className="space-y-6">
-      {long.length > 0 && (
-        <Tray className="grid gap-3 sm:gap-4 md:grid-cols-2 md:gap-6">
-          {long.map((video, i) => (
-            <VideoCard key={video.id} video={video} number={i + 1} onOpen={() => open({ kind: "video", items: long, index: i })} />
-          ))}
-        </Tray>
-      )}
-      {vertical.length > 0 && (
-        <Tray className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
-          {vertical.map((short, i) => (
-            <ShortCard key={short.id} short={short} number={i + 1} onOpen={() => open({ kind: "short", items: vertical, index: i })} />
-          ))}
-        </Tray>
-      )}
-    </div>
-  );
-}
-
-function Heading({ kicker, children, id }) {
+export function Heading({ kicker, children, id }) {
   return (
     <div className="mb-8 md:mb-10">
       <p className="mono-label mb-3">
@@ -66,7 +41,7 @@ export default function ServicePage({ page }) {
   const usdRows = page.prices?.map((key) => PRICE_LIST.find((r) => r.key === key)).filter(Boolean).map((r) => ({ name: `${r.name} — ${r.detail}`, price: usd(PRICES[r.key]) }));
   const pricing = usdRows ?? page.pricing ?? (page.packagesFromContent ? packages.filter((p) => p.price >= 20000).map((p) => ({ name: `${p.name} — ${p.description}`, price: rupees(p.price) })) : null);
   const plan = PLANS.find((p) => p.id === page.plan);
-  const related = seoPages.filter((p) => p.slug !== page.slug && !p.footerOnly);
+  const related = [...seoPages.filter((p) => p.slug !== page.slug && !p.footerOnly), ...articleIndexes];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -113,9 +88,11 @@ export default function ServicePage({ page }) {
                     <MagneticButton href={page.plan ? `/?builder=1&plan=${page.plan}#plans` : "/#plans"} className="pill pill-outline">
                       Build your plan <FiArrowUpRight />
                     </MagneticButton>
-                    <MagneticButton href="#work" className="pill pill-outline">
-                      See the work
-                    </MagneticButton>
+                    {page.work.length > 0 && (
+                      <MagneticButton href="#work" className="pill pill-outline">
+                        See the work
+                      </MagneticButton>
+                    )}
                     {linkedin && (
                       <a href={linkedin} target="_blank" rel="noreferrer me" className="pill pill-outline">
                         <FiLinkedin /> {profile.name} on LinkedIn
@@ -150,12 +127,13 @@ export default function ServicePage({ page }) {
               </div>
             </section>
 
+            {page.work.length > 0 && (
             <section id="work" className="px-[var(--gutter)] pb-20 md:pb-28" aria-labelledby="work-h">
               <div className="mx-auto max-w-[1600px]">
                 <Heading kicker="Selected work" id="work-h">
                   Recent edits
                 </Heading>
-                <Work ids={page.work} />
+                <WorkGrid ids={page.work} />
                 <p className="mt-6">
                   <a href="/#work" className="font-bold text-ink underline decoration-orange decoration-2 underline-offset-4">
                     See the full portfolio
@@ -163,6 +141,7 @@ export default function ServicePage({ page }) {
                 </p>
               </div>
             </section>
+            )}
 
             {pricing && (
               <section className="px-[var(--gutter)] pb-20 md:pb-28" aria-labelledby="price-h">

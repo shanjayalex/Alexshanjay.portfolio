@@ -1,9 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
-import App from "./App.jsx";
 import { findPage } from "./lib/seo.js";
-import ServicePage from "./pages/ServicePage.jsx";
+import Route from "./pages/route.jsx";
 import { track } from "./lib/track.js";
 
 // One listener for every WhatsApp link on the site (nav, FAB, contact, pages).
@@ -16,7 +15,7 @@ document.addEventListener("click", (e) => {
 
 const root = document.getElementById("root");
 const page = findPage(location.pathname);
-const app = <StrictMode>{page ? <ServicePage page={page} /> : <App />}</StrictMode>;
+const app = <StrictMode><Route page={page} /></StrictMode>;
 
 // Production HTML is pre-rendered (scripts/prerender.js), so hydrate it; dev renders fresh.
 if (root.hasChildNodes()) hydrateRoot(root, app);

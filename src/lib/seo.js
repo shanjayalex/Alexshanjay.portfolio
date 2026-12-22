@@ -3,11 +3,13 @@
 import { faq, hero, profile, seoPages, shorts, site, socials, videos, work, WORK_FIRST } from "../data/content.js";
 import { parseId, thumb, watchUrl } from "./youtube.js";
 import { CURRENCY, PLANS, PRICE_LIST, PRICES } from "../data/pricing.ts";
+import { articleIndexes, articles, articlesOf } from "../data/articles.js";
 
 const absolute = (path) => new URL(path, site.url).href;
 const id = (hash) => absolute(`/#${hash}`);
 export const pagePath = (page) => (page ? `/${page.slug}/` : "/");
-export const findPage = (pathname) => seoPages.find((p) => pathname.replace(/\/+$/, "") === `/${p.slug}`) ?? null;
+const allPages = [...seoPages, ...articleIndexes, ...articles];
+export const findPage = (pathname) => allPages.find((p) => pathname.replace(/\/+$/, "") === `/${p.slug}`) ?? null;
 
 const personAddress = { "@type": "PostalAddress", addressLocality: profile.location.split(",")[0], addressCountry: "LK" };
 // Editing is remote, so the service is offered worldwide. The Sri Lanka pages
@@ -121,6 +123,45 @@ export function structuredData(page) {
     return { "@context": "https://schema.org", "@graph": [person, editing, website, webPage, faqPage(faq, absolute("/")), ...shown.map(videoObject)] };
   }
 
+  // Case studies, blog posts and their list pages.
+  if (page.kind) {
+    const parent = articleIndexes.find((i) => i.of === page.kind);
+    const trail = [["Home", absolute("/")], ...(page.kind === "index" ? [] : [[parent.nav, absolute(pagePath(parent))]]), [page.nav, url]];
+    const crumbs = {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+    };
+    if (page.kind === "index") {
+      const list = articlesOf(page.of);
+      return {
+        "@context": "https://schema.org",
+        "@graph": [
+          person,
+          website,
+          { ...webPage, "@type": "CollectionPage", mainEntity: { "@type": "ItemList", itemListElement: list.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: absolute(pagePath(a)), name: a.headline })) } },
+          crumbs,
+        ],
+      };
+    }
+    const article = {
+      "@type": page.kind === "post" ? "BlogPosting" : "Article",
+      "@id": `${url}#article`,
+      headline: page.headline,
+      description: page.description,
+      url,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      datePublished: page.date,
+      dateModified: page.updated ?? page.date,
+      author: { "@id": id("person") },
+      publisher: { "@id": id("person") },
+      image: absolute(site.ogImage),
+      inLanguage: "en",
+    };
+    const shown = (page.work ?? []).map((vid) => allVideos.find((v) => v.id === vid)).filter(Boolean);
+    return { "@context": "https://schema.org", "@graph": [person, website, webPage, crumbs, article, ...shown.map(videoObject)] };
+  }
+
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,
@@ -161,7 +202,7 @@ export function headTags(page) {
     ...(!page ? [{ tag: "link", attrs: { rel: "preload", as: "image", type: "image/webp", href: hero.poster640, imagesrcset: `${hero.poster640} 640w, ${hero.poster} 1280w`, imagesizes: "(min-width: 1024px) 46vw, 92vw", fetchpriority: "high" } }] : []),
     meta({ property: "og:locale", content: site.locale }),
     meta({ property: "og:site_name", content: `${profile.name} — Video Editor` }),
-    meta({ property: "og:type", content: page ? "website" : "profile" }),
+    meta({ property: "og:type", content: page?.kind === "case" || page?.kind === "post" ? "article" : page ? "website" : "profile" }),
     meta({ property: "og:url", content: url }),
     meta({ property: "og:title", content: title }),
     meta({ property: "og:description", content: description }),

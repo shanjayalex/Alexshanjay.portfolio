@@ -22,6 +22,7 @@ npm run images    # rebuild the portrait WebPs from /assets
 | What | Where |
 |---|---|
 | All text, links, video IDs, FAQ, landing pages | `src/data/content.js` |
+| Case studies and blog posts | `src/data/articles.js` |
 | **All prices**, plans, discount, speed surcharges, rounding | `src/data/pricing.ts` |
 | Quote messages (WhatsApp / email), email form sending | `src/lib/quote.js` |
 | Head tags + JSON-LD for every page | `src/lib/seo.js` |
@@ -55,6 +56,7 @@ Players load only after a click, from youtube-nocookie.com.
 ## SEO & AI search
 
 - **Pages.** `seoPages` in `content.js` becomes pre-rendered landing pages, each with its own title, description, `<h1>`, examples, prices, suggested plan, FAQ and JSON-LD (`WebPage`, `BreadcrumbList`, `Service`, `FAQPage`, `VideoObject`). Pages with `prices` show USD from `pricing.ts`; pages with `local: true` are for Sri Lankan clients (LKR, schema area Sri Lanka). `footerOnly: true` keeps a page out of the main links.
+- **Case studies and blog.** Add an entry to `caseStudies` or `posts` in `src/data/articles.js`; it gets its own page, Article/BlogPosting schema, breadcrumbs and a place in `/case-studies/` or `/blog/`. Only real facts and results.
 - **Sitemap.** `dist/sitemap.xml` is generated at build time from the same page list. Bump `site.lastmod` after content changes.
 - **llms.txt** in `public/` is hand-written. Update it when prices or pages change.
 - **Pre-rendered HTML.** `npm run build` renders every page to static HTML (`src/entry-server.jsx` → `scripts/prerender.js`), then the browser hydrates it. Components must render the same thing on the server and on first load: read `window`, `sessionStorage` or the time inside effects.

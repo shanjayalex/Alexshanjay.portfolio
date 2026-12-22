@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiArrowUp } from "react-icons/fi";
+import { articleIndexes } from "../../data/articles";
 import { navLinks, profile, seoPages } from "../../data/content";
 import EndCredits from "../ui/EndCredits";
 import TornEdge from "../ui/TornEdge";
@@ -48,8 +49,8 @@ export default function Footer({ base = "" }) {
           </nav>
           <nav aria-label="Services">
             <p className="mono-label mb-2">Services</p>
-            <ul className="space-y-1">
-              {seoPages.map((page) => (
+            <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+              {[...seoPages, ...articleIndexes].map((page) => (
                 <li key={page.slug}>
                   <a href={`/${page.slug}/`} className="inline-block py-1 text-paper-2/80 transition-colors hover:text-orange">
                     {page.nav}

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
+import { articleIndexes } from "../../data/articles";
 import { sections, seoPages, services } from "../../data/content";
 import { PLANS, PRICES, usd } from "../../data/pricing.ts";
 import { useStaggerIn } from "../../hooks/useStaggerIn";
@@ -53,7 +54,7 @@ export default function Services() {
 
         <nav aria-label="Service details" className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="mono-label">More detail</span>
-          {seoPages.filter((p) => !p.footerOnly).map((page) => (
+          {[...seoPages.filter((p) => !p.footerOnly), ...articleIndexes].map((page) => (
             <a key={page.slug} href={`/${page.slug}/`} className="inline-flex items-center gap-1 font-bold text-ink underline decoration-orange decoration-2 underline-offset-4">
               {page.nav} <FiArrowUpRight />
             </a>

@@ -386,7 +386,7 @@ export const services = [
   { title: "Animated titles & logos", text: "Motion graphics, logo animations and text animation." },
   { title: "Colour correction & grading", text: "Cinematic colour for film and social content." },
   { title: "Posters, posts & thumbnails", text: "Social posts, posters, thumbnails and brand graphics." },
-  { title: "AI-assisted visuals", text: "AI-assisted visuals and content workflows, finished by hand." },
+  { title: "AI video editing", text: "AI-assisted visuals and content workflows, finished by hand." },
 ];
 
 // Sri Lankan rupees, for the shoot page only (Sri Lankan clients).
@@ -744,6 +744,158 @@ export const seoPages = [
       { q: "Can you also make Shorts from my videos?", a: "Yes. Add Shorts in the plan builder, or choose a monthly plan like Growth or Pro that includes both." },
       { q: "How long does a YouTube edit take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
       { q: "How do I send my footage?", a: "Share a link from Google Drive, Dropbox or WeTransfer. Add your notes, any B-roll, logos and music you want used." },
+    ],
+  },
+  {
+    slug: "real-estate-video-editing",
+    headline: "Real estate video editing for agents and property brands",
+    nav: "Real estate video editing",
+    title: "Real Estate Video Editing | Property Reels from $35 | Alex Shanjay",
+    description:
+      "Real estate video editing for agents, developers and property brands: walk-through Reels, listing videos and ads with clean pacing, text and music. From $35. Remote, worldwide.",
+    kicker: ["Real estate", "Listings"],
+    h1: "Real\nEstate",
+    script: "move in",
+    lead: "Send your property footage. I turn it into a walk-through that shows the space, the light and the best features, ready for Instagram, TikTok, YouTube or your listing.",
+    body: [
+      "A good property video feels like a calm visit: steady pacing, the strongest room first, and short text for the details buyers care about, like location, size and price. I cut to music, correct the colour so rooms look bright and true, and deliver every shape you need.",
+    ],
+    points: [
+      { title: "Walk-through pacing", text: "Smooth flow from room to room, with the best shots first so viewers keep watching." },
+      { title: "Text for the details", text: "Location, size, price and key features as clean on-screen text, in your brand style." },
+      { title: "Bright, true colour", text: "Colour correction so rooms look the way they feel in person." },
+      { title: "Every format", text: "9:16 for Reels and Shorts, 16:9 for YouTube and listings. Extra formats are $10 each." },
+    ],
+    prices: ["shortClean", "shortPremium", "ad", "extraFormat"],
+    plan: "starter",
+    work: ["NRxfKfkg7MA", "ewZIMDq8YyI"],
+    serviceType: "Real estate video editing",
+    faq: [
+      { q: "How much does real estate video editing cost?", a: "A property Reel up to 60 seconds is $35 for a clean edit or $60 for a premium edit with animated text and a full grade. A property ad is $90. Monthly plans start at $199. I can quote in your currency." },
+      { q: "Can you add the price, location and features as text?", a: "Yes. Send the details with your footage and I add them as on-screen text in your brand fonts and colours." },
+      { q: "Do you edit drone footage?", a: "Yes. Send drone clips with the rest of your footage and I cut them in." },
+      { q: "How fast can I get a listing video?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+    ],
+  },
+  {
+    slug: "product-ad-editing",
+    headline: "Product ad editing for e-commerce and brands",
+    nav: "Product ad editing",
+    title: "Product Ad Video Editing | Ads from $90 | Alex Shanjay",
+    description:
+      "Product ad editing for e-commerce brands, restaurants and cafés: short ads for Instagram, TikTok, Facebook and YouTube with hooks, on-screen text and music. Ads from $90. Remote, worldwide.",
+    kicker: ["Product ads", "E-commerce"],
+    h1: "Product\nAds",
+    script: "add to cart",
+    lead: "Short product ads that show what you sell in the first second, explain why it matters, and end with a clear next step.",
+    body: [
+      "I edit product and food ads for brands in the UK and Sri Lanka: product reveals, close-ups, on-screen text and music, cut for the feed. Send your footage, product details and offer, and I deliver ads in the shapes each platform needs.",
+    ],
+    points: [
+      { title: "Hook first", text: "The product, the offer or the problem it solves in the first second." },
+      { title: "On-screen text", text: "Benefits, price and offer as short text that reads on a phone, with sound off." },
+      { title: "Music and sound", text: "Cuts timed to the beat, with sound effects for reveals and close-ups." },
+      { title: "Every placement", text: "9:16, 1:1, 4:5 or 16:9 for Reels, Stories, feed and YouTube. Extra formats are $10 each." },
+    ],
+    prices: ["ad", "shortPremium", "extraFormat", "extraRevision"],
+    plan: "growth",
+    work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "FE2bpUpP7DA", "wvOW2gVi9sk", "DbFmiYm_jmk", "vKySIb66TRs"],
+    serviceType: "Product ad video editing",
+    faq: [
+      { q: "How much does a product ad edit cost?", a: "An ad or brand video up to 60 seconds is $90. Each extra format (for example a 1:1 version of a 9:16 ad) is $10. I can quote in your currency." },
+      { q: "Can you make several versions to test?", a: "Yes. Ask for different hooks, lengths or formats of the same ad and I price each version in the plan builder." },
+      { q: "What do I need to send?", a: "Your product footage or photos, logo, the offer or price, the platform, and any ads you like as a reference." },
+      { q: "How long does it take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+    ],
+  },
+  {
+    slug: "podcast-video-editing",
+    headline: "Podcast and coach video editing: full episodes and short clips",
+    nav: "Podcast & coach video editing",
+    title: "Podcast & Coach Video Editing | Episodes and Clips | Alex Shanjay",
+    description:
+      "Video podcast and coach video editing: full episodes for YouTube plus short clips with captions for Reels, Shorts and TikTok. From $150 per episode. Remote, worldwide.",
+    kicker: ["Podcasts", "Coaches"],
+    h1: "Podcast\nEditing",
+    script: "on air",
+    lead: "Record once, post all week. I edit your full episode for YouTube and cut the best moments into short clips with captions.",
+    body: [
+      "Podcasts, coaching sessions and course videos are talking-head videos at heart. I cut long pauses and mistakes, keep the conversation moving, add captions and simple graphics, and find the moments that work as stand-alone clips. The examples below are talking-head edits; the same cutting, captions and pacing apply to your episodes.",
+    ],
+    points: [
+      { title: "Full episodes", text: "Clean cuts, steady pacing, titles and sound clean-up for YouTube." },
+      { title: "Short clips", text: "The strongest moments as 9:16 clips with animated captions for Reels, Shorts and TikTok." },
+      { title: "Captions", text: "Easy-to-read captions in your fonts and colours, for viewers with sound off." },
+      { title: "One monthly plan", text: "Episodes and clips together in one plan, so you post every week without editing." },
+    ],
+    prices: ["youtube", "youtubeExtra", "shortClean", "shortPremium"],
+    plan: "pro",
+    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "7GY0YMo1hcY", "hFik9pH9eMk"],
+    serviceType: "Podcast video editing",
+    faq: [
+      { q: "How much does podcast video editing cost?", a: "Episodes are priced by finished length: $150 for up to 10 minutes, plus $40 for each extra 5 minutes. A 60-minute episode is $550. Short clips are $35 (clean) or $60 (premium). I can quote in your currency." },
+      { q: "Can you make clips from my episode?", a: "Yes. Add Reels or Shorts in the plan builder and I pick the strongest moments, or you send the timestamps you want." },
+      { q: "Do you edit coaching and course videos too?", a: "Yes. Coaching calls, course lessons and webinars are edited the same way: cut, captioned and ready to post." },
+      { q: "How long does it take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
+    ],
+  },
+  {
+    slug: "social-media-management",
+    headline: "Social media content management: plan, edit and post",
+    nav: "Social media management",
+    title: "Social Media Management & Video Content for Brands | Alex Shanjay",
+    description:
+      "Video-first social media management for brands and creators: a monthly content plan, edited Reels and Shorts, and posting on schedule. Remote, worldwide.",
+    kicker: ["Social media", "Management"],
+    h1: "Social\nMedia",
+    script: "every week",
+    lead: "You run the business. I plan the month's content, edit the videos and post them on schedule, so your feed keeps moving.",
+    body: [
+      "Social media works when it's consistent. Each month we agree on a content plan, you send footage (or we plan what to film), I edit the Reels, Shorts and posts, and they go out on a schedule. At the end of the month we look at what worked and plan the next one.",
+    ],
+    points: [
+      { title: "Monthly content plan", text: "What to post, when and on which platform, agreed with you before the month starts." },
+      { title: "Edited videos", text: "Reels, Shorts and TikToks edited in your style, with hooks, captions and music." },
+      { title: "Posting on schedule", text: "Content goes out on the agreed days, so your feed never goes quiet." },
+      { title: "Review and adjust", text: "A look at what worked each month, and a better plan for the next one." },
+    ],
+    work: ["sSvYPpXF0Xc", "k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "coconut-island-free-fry", "coconut-island-october-unpacked"],
+    serviceType: "Social media management",
+    faq: [
+      { q: "What's included in social media management?", a: "A monthly content plan, editing of your Reels, Shorts and posts, and posting on an agreed schedule, with a short review each month." },
+      { q: "How much does it cost?", a: "It depends on how many platforms and posts you need. Send me your goals and I'll quote a monthly price. Editing alone starts at $199 a month with the Starter plan." },
+      { q: "Which platforms do you work with?", a: "Instagram, TikTok, YouTube and Facebook. Tell me where your audience is and we focus there." }, // [EDIT] confirm platforms
+      { q: "Do I need to film the content?", a: "Yes, you or your team film the footage. I plan what to film, then edit and post it." },
+    ],
+  },
+  {
+    slug: "ai-video-editing",
+    headline: "AI video editing: AI-assisted visuals, finished by hand",
+    nav: "AI video editing",
+    title: "AI Video Editing | AI-Assisted Visuals & Edits | Alex Shanjay",
+    description:
+      "AI-assisted video editing for creators and brands: AI-generated visuals and scenes combined with real editing, captions, colour and sound, finished by hand. Remote, worldwide.",
+    kicker: ["AI-assisted", "Editing"],
+    h1: "AI\nEditing",
+    script: "made real",
+    lead: "AI tools can make visuals that would be hard or costly to film. I use them where they help the story, then edit, colour and finish everything by hand so it looks like one video.",
+    body: [
+      "AI is a tool in the edit, not a shortcut around it. I add AI-assisted visuals and scenes to your footage, and keep the parts that matter human: the story, the pacing, the captions, the sound and the final check of every frame.",
+    ],
+    points: [
+      { title: "AI-assisted visuals", text: "Scenes, backgrounds and B-roll made with AI tools when filming isn't possible." },
+      { title: "Mixed with real footage", text: "AI visuals cut together with your own footage so the video feels consistent." },
+      { title: "Finished by hand", text: "Pacing, captions, colour and sound done by an editor, not left to a tool." },
+      { title: "Checked frame by frame", text: "Every AI shot is reviewed before it goes in your video." },
+    ],
+    prices: ["shortClean", "shortPremium", "youtube", "ad"],
+    plan: "growth",
+    work: [], // [EDIT] add the IDs of videos where you used AI
+    serviceType: "AI-assisted video editing",
+    faq: [
+      { q: "What is AI video editing?", a: "Using AI tools inside the edit, for example to create visuals or scenes, then finishing the video by hand with real editing, captions, colour and sound." },
+      { q: "How much does it cost?", a: "Editing uses the normal prices: Reels from $35, ads from $90, YouTube videos from $150. AI-generated scenes are quoted per project, because the work depends on how much needs to be made." },
+      { q: "Will it look fake?", a: "Not if it's done carefully. I only use AI where it fits, match it to your footage with colour and sound, and check every shot." },
     ],
   },
 ];
