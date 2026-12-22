@@ -1,10 +1,10 @@
-# Alex Shanjay × AX.Visuals — Portfolio
+# Alex Shanjay — Video Editor Portfolio
 
-Personal portfolio of **Alex Shanjay**, video editor & graphic designer from Jaffna, Sri Lanka (now based in Colombo), Video Editor at The Coconut Island UK, and founder of [AX.Visuals](https://axvisuals-five.vercel.app/).
+Portfolio and booking site of **Alex Shanjay**, a remote video editor in Sri Lanka who edits talking-head videos, Reels, YouTube videos and ads for creators and brands worldwide. Live at https://www.alexshanjay.live.
 
-The site uses an editorial "Refine Portfolio" look: paper texture, torn-paper edges, stencil display type, an orange script accent, and work cards sitting in grey trays.
+The site has an editorial look: paper texture, stencil display type, an orange accent, work cards in grey trays, and an editing-timeline bar at the bottom.
 
-**Stack:** React 19 · Vite · Tailwind CSS v4 · GSAP (ScrollTrigger + SplitText) · Lenis · Framer Motion. Fonts are self-hosted via Fontsource (Archivo, Mrs Saint Delafield, Instrument Serif, Manrope, JetBrains Mono).
+**Stack:** React 19 · Vite · Tailwind CSS v4 · GSAP (ScrollTrigger) · Lenis · Framer Motion. Fonts are self-hosted via Fontsource (Archivo, Manrope, JetBrains Mono, Instrument Serif, Mrs Saint Delafield).
 
 ## Run it
 
@@ -14,124 +14,63 @@ npm run dev       # http://localhost:5173
 npm run lint      # oxlint
 npm run build     # production build → dist/ (pre-rendered, see below)
 npm run preview   # serve the build locally
-npm run images    # rebuild the portrait WebPs from /assets (see below)
+npm run images    # rebuild the portrait WebPs from /assets
 ```
 
-## Editing content
+## Where things live
 
-All text, links and video IDs live in **`src/data/content.js`**. Components don't hard-code content.
-
-### Add a new video
-
-1. Copy the YouTube link, e.g. `https://youtu.be/oLNeoaWaiGk?si=abc123`.
-2. Add an entry to the top of `videos` (long-form, 16:9) or `shorts` (vertical):
-
-   ```js
-   { id: "oLNeoaWaiGk", title: "Cinematic Reel", category: "Cinematic", year: 2026 },
-   ```
-
-   `id` accepts the bare 11-character ID or the full link; `?si=` tracking params are stripped automatically.
-3. Optional: add `featured: true` to the first long-form video to show it full width.
-
-Thumbnails come from YouTube automatically (`maxresdefault`, falling back to `sd`/`hq`; Shorts use the vertical `oardefault`). Players only load when someone clicks.
-
-Move older videos into `archive`. They appear behind the **View older work** button.
-
-### Add design work
-
-Export 1080×1080 WebP files into `public/design/` and set `image` on the matching entry in `designs`. See [`public/design/README.md`](public/design/README.md).
-
-### Change the portrait
-
-1. Replace `assets/portrait-2026.png` with the new photo.
-2. Replace `assets/portrait-cutout.png` with the same photo, background removed (transparent PNG). Any background remover works (Photoshop, Firefly, remove.bg, or `@imgly/background-removal-node` locally).
-3. Run `npm run images`. It writes `portrait-2026.webp` (+ 640w), `portrait-cutout.webp`, `portrait-cutout-mono.webp` (hero "ink" version) and `portrait-avatar.webp` (Contact) into `public/images/`. The avatar crop is fixed in `scripts/images.js`, so check it after swapping photos.
-
-### Other content
-
-| What | Where in `content.js` |
+| What | Where |
 |---|---|
-| Name, bio, phone, email, WhatsApp, current job (`now`), photos | `profile` |
-| Social links (`href: null` hides one) | `socials` |
-| Section words (script / ghost / display) | `sections` |
-| AX.Visuals card | `studio` |
-| Skills, grouped tools | `skills`, `tools` |
-| Credits band (clients) | `clients` |
-| Colour-grade slider stills | `grade` |
-| Footer end credits, preloader slate | `credits`, `slate` |
-| Experience & education | `journey` |
-| Services, rates, packages | `services`, `rates`, `packages` |
-| FAQ (page + FAQPage schema) | `faq` |
-| Site URL, SEO title/description, OG image, AI summary | `site` |
+| All text, links, video IDs, FAQ, landing pages | `src/data/content.js` |
+| **All prices**, plans, discount, speed surcharges, rounding | `src/data/pricing.ts` |
+| Quote messages (WhatsApp / email), email form sending | `src/lib/quote.js` |
+| Head tags + JSON-LD for every page | `src/lib/seo.js` |
+| Analytics events | `src/lib/track.js` |
+
+### Prices and plans
+
+Change a price in `src/data/pricing.ts` and it updates everywhere: Plans cards, the plan builder, the price list, the landing pages, the Services rate card and the JSON-LD offers. The builder calculates: subtotal → 10% off (monthly, 4+ videos) → speed (+0 / +25% / +40%) → round to the nearest $5. Plan cards show the fixed plan prices in `PLANS`.
+
+The builder's selection is saved in the URL (e.g. `/?s=8&l=premium&yt=1&builder=1#plans`, or `/?builder=1&plan=growth#plans`), so a link opens the same estimate.
+
+### Email form
+
+Set `remote.form` in `content.js` to switch on the email form: `{ service: "web3forms", key: "<access key>" }` (or `service: "formspree"` with the form ID). Without a key, the "Send by email form" button keeps everything typed and offers WhatsApp, the visitor's email app, or copying the message. "Sent" is shown only after the service confirms.
+
+### Other trust details
+
+In `remote` in `content.js`: `payments` (list of methods shown in "Working from another country"; hidden while empty) and `replyHours` (e.g. `{ from: "09:00", to: "18:00", days: "Monday to Friday" }` in Sri Lanka time; shown in the visitor's time zone). `reviews` shows the Reviews section once it has real entries.
+
+### Add a video
+
+1. Add an entry to `videos` (16:9) or `shorts` (9:16): `{ id: "<YouTube ID or link>", title: "…", category: "…", year: 2026, uploaded: "<ISO date>", seconds: 131 }`. Take `uploaded` and `seconds` from YouTube; they go into the VideoObject schema.
+2. Add it to `work` with its filters and a one-line `did` ("what I did"). The order of `work` is the order on the page; the first `WORK_FIRST` (8) show before "Show more".
+
+Players load only after a click, from youtube-nocookie.com.
+
+### Hero clip
+
+`hero.clip` takes a short muted MP4 (e.g. `/video/hero.mp4`). While it's `null`, the hero shows the still frame in `hero.poster`.
 
 ## SEO & AI search
 
-- **Landing pages.** `seoPages` in `content.js` becomes four pre-rendered pages, each aimed at one kind of search: `/video-editor-sri-lanka/`, `/video-editing-services/`, `/video-shoot-sri-lanka/`, `/reels-shorts-editing/`. Each has its own title, description, visible `<h1>`, content, work samples, prices, FAQ and JSON-LD (`WebPage`, `BreadcrumbList`, `Service`, `FAQPage`, `VideoObject`). To add one, copy an entry in `seoPages` and add its URL to `public/sitemap.xml`. Only publish true claims.
-- **Head tags + JSON-LD** for every page come from `src/lib/seo.js`. `scripts/prerender.js` writes them into each page's HTML.
-- **Videos** need `uploaded` and `seconds` in `content.js` (from YouTube) so Google can show them as video results.
+- **Pages.** `seoPages` in `content.js` becomes pre-rendered landing pages, each with its own title, description, `<h1>`, examples, prices, suggested plan, FAQ and JSON-LD (`WebPage`, `BreadcrumbList`, `Service`, `FAQPage`, `VideoObject`). Pages with `prices` show USD from `pricing.ts`; pages with `local: true` are for Sri Lankan clients (LKR, schema area Sri Lanka). `footerOnly: true` keeps a page out of the main links.
+- **Sitemap.** `dist/sitemap.xml` is generated at build time from the same page list. Bump `site.lastmod` after content changes.
+- **llms.txt** in `public/` is hand-written. Update it when prices or pages change.
+- **Pre-rendered HTML.** `npm run build` renders every page to static HTML (`src/entry-server.jsx` → `scripts/prerender.js`), then the browser hydrates it. Components must render the same thing on the server and on first load: read `window`, `sessionStorage` or the time inside effects.
+- **Schema rules:** FAQ schema uses the same arrays as the visible FAQ. The home page lists VideoObjects only for videos visible without "Show more".
 
-- **Pre-rendered HTML.** `npm run build` renders the whole app to static HTML (`src/entry-server.jsx` → `scripts/prerender.js`), then the browser hydrates it. Search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot), which don't run JavaScript, see every section as plain text. Check with **View Page Source** on the live site.
-- The home page JSON-LD has `Person`, `ProfessionalService` (AX.Visuals, with offers), `WebSite`, `ProfilePage`, `FAQPage` and a `VideoObject` per video. The FAQ schema uses the same `faq` array as the visible FAQ, so they always match.
-- **Root files** in `public/`: `robots.txt` (allows AI crawlers, links the sitemap), `sitemap.xml`, `llms.txt` (plain-text summary for AI tools). These are hand-written. Update `llms.txt` if prices or services change, and bump `<lastmod>` in `sitemap.xml` (and `site.lastmod`) after content updates.
-- **Pre-render rule of thumb:** components must render the same thing on the server and on first load in the browser. Read `window`, `document`, `sessionStorage` or the current time inside `useEffect`/`useLayoutEffect`, not during render.
+## Analytics
 
-After deploying, submit `https://www.alexshanjay.live/sitemap.xml` in Google Search Console and Bing Webmaster Tools, and validate the schema at https://validator.schema.org.
+`track()` in `src/lib/track.js` sends `video_play`, `plan_chosen`, `builder_opened`, `quote_sent` and `whatsapp_click` to `window.dataLayer` (GA4 / Tag Manager), `gtag` and Vercel Analytics if any of them is installed. Nothing is connected yet.
 
-## Deploy to Vercel
+## Deploy
 
-1. Push the repo to GitHub.
-2. In Vercel: **Add New → Project**, import the repo. It detects Vite automatically (build `npm run build`, output `dist`).
-3. Point the domain (`www.alexshanjay.live`) at the project. `site.url` in `content.js` must match it, since canonical, `og:image` and schema URLs are built from it.
-
-## Project structure
-
-```
-assets/                    portrait sources (not deployed) — see "Change the portrait"
-scripts/prerender.js       bakes the rendered app into dist/index.html
-scripts/images.js          builds the portrait WebPs (npm run images)
-src/
-  entry-server.jsx         server render entry used by the pre-render step
-  data/content.js          all content
-  components/sections/     Nav, Preloader, Hero, Showreel, Videos, Shorts, Design,
-                           Studio, Services, About, Journey, Faq, Contact, Footer
-  components/ui/           Tray, StencilTitle, ScriptWord, SectionHeader, MetaRow,
-                           VideoCard, ShortCard, DesignCard, PosterPlaceholder,
-                           Lightbox, TornEdge, Thumb, YouTubeFacade, Marquee,
-                           MagneticButton, CustomCursor, WhatsAppFab, DepthPortrait,
-                           CreditsBand, EditTimeline, ScrubThumb, GradeSlider,
-                           NowChip, EndCredits
-  hooks/                   useLenis, useGsap, useStaggerIn, useTilt, useVelocitySquash
-  lib/                     gsap setup, youtube helpers, scroll lock, type fitting
-public/
-  design/                  design exports (see README inside)
-  images/                  generated portraits (npm run images)
-  brand/                   AX.Visuals logo files (SVG + PNG)
-  og.jpg                   1200×630 share image
-  llms.txt, robots.txt, sitemap.xml
-```
+Vercel (`vercel.json` sets `trailingSlash: true`). Push a branch to get a preview URL; merge to `main` to go live. `site.url` in `content.js` must match the domain.
 
 ## Accessibility & motion
 
-- `prefers-reduced-motion` turns off Lenis, pinning, parallax and the preloader. Content shows statically.
-- The lightbox traps focus. Esc closes it and ←/→ step through items.
-- The custom cursor only appears on fine pointers (hidden on touch).
-- The preloader plays once per browser session. Later visits get a short fade.
-- The page timeline and grade slider are keyboard accessible (timeline clips are buttons; the slider handle takes ←/→, Shift for bigger steps, Home/End).
-
-## Changelog
-
-### v2 — October 2026
-
-- **New portrait** (navy blazer) everywhere: hero, About polaroid, Contact avatar, OG image and `Person.image` in JSON-LD. Generated by `scripts/images.js` (sharp) from `/assets`.
-- **CV sync:** new role (Video Editor at The Coconut Island UK), bio, journey (Coconut Island, AX.Visuals, Chroma Global, Venom X Technology, education), grouped tools, CV "What I deliver" services, `clients`. Location is Colombo; AX.Visuals stays in Jaffna. `llms.txt`, `sitemap.xml` and JSON-LD updated.
-- **Hero depth portrait:** the cut-out stands inside the PORTFOLIO stencil word, with a masked front copy over his shoulders. It rises in after the letters, drifts at its own scroll speed, fades from ink to colour, and follows the mouse slightly.
-- **Portrait flight:** in About, the photo flies in from the left edge and settles into the polaroid (wide screens only).
-- **Edit timeline:** scroll progress drawn as an NLE timeline at the bottom of the screen, with V1 clips per section, an A1 waveform, a playhead and a timecode. Click a clip to jump there. Desktop only.
-- **Slate preloader:** a clapperboard with a rolling timecode that snaps shut before the paper tear.
-- **Video cards:** hovering with a mouse scrubs through YouTube's auto frames, with a timecode and scrub bar.
-- **Credits band** under the hero, with a NOW pill on the current employer.
-- **Colour-grade slider** in About (LOG vs graded wipe). It uses a simulated LOG look until real stills are set in `grade`.
-- **REC chip** in the nav linking to Journey.
-- **Journey as a film strip**, with sprocket holes, frame numbers and a NOW stamp.
-- **End-credits roll** in the footer.
-- **Micro-motion:** display words squash on fast scroll, section titles get an RGB-split on hover, and the cursor gets a SCRUB label.
+- `prefers-reduced-motion` turns off Lenis, pinning, parallax and the intro slate.
+- The intro slate plays once per visit and lasts under 1 second.
+- The plan builder works fully by keyboard: native radios and inputs, labelled +/− buttons, errors linked to their fields, focus moved to the first problem.
+- The lightbox traps focus; Esc closes it and ←/→ step through items.
