@@ -16,11 +16,11 @@ export default function Services() {
       <div className="mx-auto max-w-[1600px]">
         <MetaRow left={sections.services.meta[0]} right={sections.services.meta[1]} />
         <h2 id="services-h" className="card-title mt-8 text-[clamp(2rem,4.6vw,3.8rem)] md:mt-10">
-          What I edit
+          What I do
         </h2>
 
         <Tray className="mt-8 md:mt-10">
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
             {services.map((service, i) => (
               <li key={service.title} data-card className="paper-card flex flex-col justify-between gap-6 p-5 md:p-7">
                 <span className="mono-label">
@@ -33,7 +33,7 @@ export default function Services() {
               </li>
             ))}
 
-            <li data-card className="paper-card flex flex-col justify-between gap-4 !border-orange-deep/30 !bg-orange p-6 text-ink sm:col-span-2 md:p-8 lg:col-span-3">
+            <li data-card className="paper-card flex flex-col justify-between gap-4 !border-orange-deep/30 !bg-orange p-6 text-ink sm:col-span-2 md:p-8 lg:col-span-4">
               <span className="mono-label text-ink">
                 <b className="font-bold">Prices</b> · USD
               </span>

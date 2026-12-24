@@ -387,6 +387,8 @@ export const services = [
   { title: "Colour correction & grading", text: "Cinematic colour for film and social content." },
   { title: "Posters, posts & thumbnails", text: "Social posts, posters, thumbnails and brand graphics." },
   { title: "AI video editing", text: "AI-assisted visuals and content workflows, finished by hand." },
+  { title: "Instagram management & growth", text: "A full growth plan: profile, content plan, Reels, posting and monthly review." },
+  { title: "Websites for businesses", text: "Fast, mobile-first websites that show your work and bring in enquiries." },
 ];
 
 // Sri Lankan rupees, for the shoot page only (Sri Lankan clients).
@@ -896,6 +898,68 @@ export const seoPages = [
       { q: "What is AI video editing?", a: "Using AI tools inside the edit, for example to create visuals or scenes, then finishing the video by hand with real editing, captions, colour and sound." },
       { q: "How much does it cost?", a: "Editing uses the normal prices: Reels from $35, ads from $90, YouTube videos from $150. AI-generated scenes are quoted per project, because the work depends on how much needs to be made." },
       { q: "Will it look fake?", a: "Not if it's done carefully. I only use AI where it fits, match it to your footage with colour and sound, and check every shot." },
+    ],
+  },
+  {
+    slug: "instagram-management",
+    headline: "Instagram management with a full growth plan",
+    nav: "Instagram management & growth",
+    title: "Instagram Management & Growth Plans for Businesses | Alex Shanjay",
+    description:
+      "Instagram management for businesses and brands: profile set-up, a monthly content plan, edited Reels and posts, captions, posting on schedule and a monthly growth review. Remote, worldwide.",
+    kicker: ["Instagram", "Growth plan"],
+    h1: "Insta\nGrowth",
+    script: "grow it",
+    lead: "I run your Instagram from start to finish: a profile that turns visitors into followers, a content plan, Reels and posts made for your brand, posting on schedule, and a monthly look at what's working.",
+    body: [
+      "Growth on Instagram comes from showing up with good content, again and again, and learning from every post. The growth plan covers the whole loop: plan, create, post, review, improve.",
+      "No bought followers and no promised numbers. Real growth comes from content people want to watch and share, and I'll show you honestly what's working each month.",
+    ],
+    points: [
+      { title: "1. Profile set-up", text: "Bio, profile photo, highlights and grid look, so new visitors understand you in seconds and follow." },
+      { title: "2. Monthly content plan", text: "What to post and when: Reels, carousels and Stories, built around your goals and offers." },
+      { title: "3. Reels and posts", text: "Reels edited with hooks, captions and music, plus posters and carousels designed in your brand style." },
+      { title: "4. Captions and hashtags", text: "Captions that sound like you, with a clear call to action and relevant hashtags." },
+      { title: "5. Posting on schedule", text: "Content goes out on the agreed days, so your feed never goes quiet." },
+      { title: "6. Monthly growth review", text: "Which posts brought reach, saves, follows and messages, and what we change next month." },
+    ],
+    work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "7GY0YMo1hcY", "coconut-island-free-fry", "coconut-island-october-unpacked", "nescafe-gold-collection"],
+    serviceType: "Instagram management",
+    faq: [
+      { q: "What's in the Instagram growth plan?", a: "Profile set-up, a monthly content plan, edited Reels and designed posts, captions and hashtags, posting on schedule, and a monthly review of what's working." },
+      { q: "How much does Instagram management cost?", a: "It depends on how many posts and Reels you need each month. Tell me your goals and I'll send a monthly quote. Reels editing alone starts at $199 a month with the Starter plan." },
+      { q: "Can you guarantee followers?", a: "No, and be careful of anyone who does. I don't buy followers or use bots. Growth comes from consistent, good content, and I report the real numbers every month." },
+      { q: "Do I need to film the content?", a: "Yes, you or your team film the footage, and I tell you what to film. I plan, edit, design and post." },
+      { q: "Is there a minimum term?", a: "Growth takes time, so plans run for at least 3 months. After that, you can change or stop any time with notice before the next month." },
+    ],
+  },
+  {
+    slug: "website-design",
+    headline: "Websites for businesses and brands",
+    nav: "Website design",
+    title: "Website Design for Small Businesses & Brands | Alex Shanjay",
+    description:
+      "Fast, mobile-first websites for small businesses, restaurants, creators and brands, with your videos and work front and centre, WhatsApp and contact buttons, and SEO basics built in. Remote, worldwide.",
+    kicker: ["Websites", "For businesses"],
+    h1: "Web\nDesign",
+    script: "online",
+    lead: "A website that looks like your brand, loads fast on a phone, shows your work and makes it easy for customers to get in touch.",
+    body: [
+      "Most customers will see your website on a phone, often after watching one of your videos. So the site should load quickly, say what you do in seconds, show your best work, and put WhatsApp, booking or contact one tap away.",
+    ],
+    points: [
+      { title: "Mobile first", text: "Designed for phones first, then tablets and desktops." },
+      { title: "Your work on show", text: "Videos, photos and designs presented well, without slowing the site down." },
+      { title: "Easy to contact", text: "WhatsApp, email, booking or enquiry buttons where customers look for them." },
+      { title: "Found on Google", text: "Page titles, descriptions, structured data and a sitemap, so search engines understand your business." },
+    ],
+    work: [], // [EDIT] add links to websites you've built
+    serviceType: "Website design",
+    faq: [
+      { q: "What kind of websites do you build?", a: "Websites for small businesses, restaurants and cafés, creators and brands: a clear home page, your services, your work, and an easy way to contact you." },
+      { q: "How much does a website cost?", a: "It depends on how many pages and features you need. Tell me what the site should do and I'll send a quote." },
+      { q: "Will it work on phones?", a: "Yes. Every site is designed for phones first and tested on phone, tablet and desktop." },
+      { q: "Can you also make the videos for my site?", a: "Yes. I edit videos and design graphics too, so the site and its content can come from one person." },
     ],
   },
 ];
