@@ -148,7 +148,7 @@ export const posts = [
         h: "Real example prices",
         p: ["These are my prices in US dollars, so you can see how the factors above turn into numbers:"],
         list: [
-          "Reel or Short, clean edit (up to 60 s): $35",
+          "Reel or Short, clean edit (up to 60 s): $40",
           "Reel or Short, premium edit with animated text and full grade: $60",
           "YouTube video up to 10 finished minutes: $150, plus $40 per extra 5 minutes",
           "Ad or brand video up to 60 s: $90",

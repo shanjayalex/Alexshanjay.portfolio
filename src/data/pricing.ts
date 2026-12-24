@@ -10,7 +10,7 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export type ItemKey = "shortClean" | "shortPremium" | "youtube" | "youtubeExtra" | "ad" | "thumbnail" | "extraFormat" | "extraRevision";
 
 export const PRICES: Record<ItemKey, number> = {
-  shortClean: 35,
+  shortClean: 40,
   shortPremium: 60,
   youtube: 150,
   youtubeExtra: 40,
@@ -174,7 +174,7 @@ export function displayTotal(s: Selection): { total: number; plan: Plan | null; 
   return { total: plan?.price ?? q.total, plan, q };
 }
 
-// Cheapest single item, for "from $35" lines.
+// Cheapest single item, for "from $40" lines.
 export const FROM_PRICE = Math.min(PRICES.shortClean, PRICES.youtube, PRICES.ad);
 
 // ─── Share link ────────────────────────────────────────────────

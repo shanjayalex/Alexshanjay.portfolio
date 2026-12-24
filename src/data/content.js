@@ -406,7 +406,7 @@ export const packages = [
 export const faq = [
   {
     q: "How much does it cost?",
-    a: "Reels and Shorts start at $35 (clean edit) or $60 (premium edit). YouTube videos start at $150 and ads at $90. Monthly plans start at $199. Build your own plan above to see the price straight away. I can quote in your currency.",
+    a: "Reels and Shorts start at $40 (clean edit) or $60 (premium edit). YouTube videos start at $150 and ads at $90. Monthly plans start at $199. Build your own plan above to see the price straight away. I can quote in your currency.",
   },
   {
     q: "How long does delivery take?",
@@ -579,7 +579,7 @@ export const seoPages = [
     serviceType: "Video editing",
     faq: [
       { q: "What video editing services do you offer?", a: "Reels and Shorts editing, YouTube video editing, brand films and ads, event and birthday videos, colour correction and grading, and motion graphics such as animated titles and logo animations." },
-      { q: "How much does it cost?", a: "Reels and Shorts start at $35, YouTube videos at $150 and ads at $90. Monthly plans start at $199. Build your own plan on the home page to see the price straight away. I can quote in your currency." },
+      { q: "How much does it cost?", a: "Reels and Shorts start at $40, YouTube videos at $150 and ads at $90. Monthly plans start at $199. Build your own plan on the home page to see the price straight away. I can quote in your currency." },
       { q: "How long does video editing take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more. Longer projects get a timeline with the quote." },
       { q: "How many revisions are included?", a: "Two rounds of reasonable revisions are included per video." },
       { q: "What do I need to send?", a: "Your footage (or a link to it), any logos, music or references you like, the platform it's for, and your deadline." },
@@ -623,9 +623,9 @@ export const seoPages = [
     // Visible <h1> (the giant stencil word is decorative).
     headline: "Instagram Reels, TikTok & YouTube Shorts editing",
     nav: "Reels & Shorts editing",
-    title: "Instagram Reels & YouTube Shorts Editing | From $35 | Alex Shanjay",
+    title: "Instagram Reels & YouTube Shorts Editing | From $40 | Alex Shanjay",
     description:
-      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. From $35 a Reel, monthly plans from $199. Remote, for creators and brands worldwide.",
+      "Instagram Reels, TikTok and YouTube Shorts editing with strong hooks, captions, music and sound design. From $40 a Reel, monthly plans from $199. Remote, for creators and brands worldwide.",
     kicker: ["Vertical", "9:16"],
     h1: "Reels &\nShorts",
     script: "scroll-stop",
@@ -645,7 +645,7 @@ export const seoPages = [
     work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "FE2bpUpP7DA", "wvOW2gVi9sk", "DbFmiYm_jmk", "vKySIb66TRs"],
     serviceType: "Short-form video editing",
     faq: [
-      { q: "How much does Reel editing cost?", a: "A clean Reel edit is $35 and a premium edit is $60, up to 60 seconds. Monthly plans start at $199 for 4 Reels. I can quote in your currency." },
+      { q: "How much does Reel editing cost?", a: "A clean Reel edit is $40 and a premium edit is $60, up to 60 seconds. Monthly plans start at $199 for 4 Reels. I can quote in your currency." },
       { q: "Do you edit TikToks and YouTube Shorts too?", a: "Yes — the same vertical edit works for Instagram Reels, TikTok and YouTube Shorts, and I can deliver a version for each." },
       { q: "Can you add captions and music?", a: "Yes. Captions, text animation, music and sound design are part of every Reel edit." },
       { q: "How fast can I get a Reel?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
@@ -690,7 +690,7 @@ export const seoPages = [
     nav: "Talking-head video editing",
     title: "Talking-Head Video Editing | Captions, Cuts & B-roll | Alex Shanjay",
     description:
-      "Talking-head video editing for creators, coaches and brands: tight cuts, animated captions, B-roll and sound. Reels from $35, YouTube videos from $150. Remote, worldwide.",
+      "Talking-head video editing for creators, coaches and brands: tight cuts, animated captions, B-roll and sound. Reels from $40, YouTube videos from $150. Remote, worldwide.",
     kicker: ["Talking head", "Captions"],
     h1: "Talking\nHead",
     script: "on camera",
@@ -710,7 +710,7 @@ export const seoPages = [
     serviceType: "Talking-head video editing",
     faq: [
       { q: "What is talking-head video editing?", a: "Editing videos where a person speaks to the camera: cutting pauses and mistakes, adding captions, B-roll, music and sound, and shaping the video so viewers keep watching." },
-      { q: "How much does talking-head editing cost?", a: "A Reel or Short is $35 for a clean edit or $60 for a premium edit with animated text and motion graphics. A YouTube video up to 10 minutes is $150. I can quote in your currency." },
+      { q: "How much does talking-head editing cost?", a: "A Reel or Short is $40 for a clean edit or $60 for a premium edit with animated text and motion graphics. A YouTube video up to 10 minutes is $150. I can quote in your currency." },
       { q: "Can you add animated captions?", a: "Yes. Captions are part of every edit. Premium edits get animated, kinetic captions like the examples on this page." },
       { q: "Can I send raw footage with mistakes in it?", a: "Yes. Send the full recording. I cut out the mistakes, repeats and long pauses." },
       { q: "How long does it take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
@@ -752,9 +752,9 @@ export const seoPages = [
     slug: "real-estate-video-editing",
     headline: "Real estate video editing for agents and property brands",
     nav: "Real estate video editing",
-    title: "Real Estate Video Editing | Property Reels from $35 | Alex Shanjay",
+    title: "Real Estate Video Editing | Property Reels from $40 | Alex Shanjay",
     description:
-      "Real estate video editing for agents, developers and property brands: walk-through Reels, listing videos and ads with clean pacing, text and music. From $35. Remote, worldwide.",
+      "Real estate video editing for agents, developers and property brands: walk-through Reels, listing videos and ads with clean pacing, text and music. From $40. Remote, worldwide.",
     kicker: ["Real estate", "Listings"],
     h1: "Real\nEstate",
     script: "move in",
@@ -773,7 +773,7 @@ export const seoPages = [
     work: ["NRxfKfkg7MA", "ewZIMDq8YyI"],
     serviceType: "Real estate video editing",
     faq: [
-      { q: "How much does real estate video editing cost?", a: "A property Reel up to 60 seconds is $35 for a clean edit or $60 for a premium edit with animated text and a full grade. A property ad is $90. Monthly plans start at $199. I can quote in your currency." },
+      { q: "How much does real estate video editing cost?", a: "A property Reel up to 60 seconds is $40 for a clean edit or $60 for a premium edit with animated text and a full grade. A property ad is $90. Monthly plans start at $199. I can quote in your currency." },
       { q: "Can you add the price, location and features as text?", a: "Yes. Send the details with your footage and I add them as on-screen text in your brand fonts and colours." },
       { q: "Do you edit drone footage?", a: "Yes. Send drone clips with the rest of your footage and I cut them in." },
       { q: "How fast can I get a listing video?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
@@ -835,7 +835,7 @@ export const seoPages = [
     work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "7GY0YMo1hcY", "hFik9pH9eMk"],
     serviceType: "Podcast video editing",
     faq: [
-      { q: "How much does podcast video editing cost?", a: "Episodes are priced by finished length: $150 for up to 10 minutes, plus $40 for each extra 5 minutes. A 60-minute episode is $550. Short clips are $35 (clean) or $60 (premium). I can quote in your currency." },
+      { q: "How much does podcast video editing cost?", a: "Episodes are priced by finished length: $150 for up to 10 minutes, plus $40 for each extra 5 minutes. A 60-minute episode is $550. Short clips are $40 (clean) or $60 (premium). I can quote in your currency." },
       { q: "Can you make clips from my episode?", a: "Yes. Add Reels or Shorts in the plan builder and I pick the strongest moments, or you send the timestamps you want." },
       { q: "Do you edit coaching and course videos too?", a: "Yes. Coaching calls, course lessons and webinars are edited the same way: cut, captioned and ready to post." },
       { q: "How long does it take?", a: "Standard delivery is 5–7 working days. Priority delivery costs 25% more and rush delivery 40% more." },
@@ -896,7 +896,7 @@ export const seoPages = [
     serviceType: "AI-assisted video editing",
     faq: [
       { q: "What is AI video editing?", a: "Using AI tools inside the edit, for example to create visuals or scenes, then finishing the video by hand with real editing, captions, colour and sound." },
-      { q: "How much does it cost?", a: "Editing uses the normal prices: Reels from $35, ads from $90, YouTube videos from $150. AI-generated scenes are quoted per project, because the work depends on how much needs to be made." },
+      { q: "How much does it cost?", a: "Editing uses the normal prices: Reels from $40, ads from $90, YouTube videos from $150. AI-generated scenes are quoted per project, because the work depends on how much needs to be made." },
       { q: "Will it look fake?", a: "Not if it's done carefully. I only use AI where it fits, match it to your footage with colour and sound, and check every shot." },
     ],
   },
