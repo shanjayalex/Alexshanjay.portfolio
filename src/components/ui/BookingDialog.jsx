@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiCheck, FiGlobe, FiMail, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { booking, profile } from "../../data/content";
+import { TEAM_PLANS, usd } from "../../data/pricing.ts";
 import { formReady, mailtoUrl, sendForm, whatsappUrl } from "../../lib/quote";
 import { lockScroll, unlockScroll } from "../../lib/scroll";
 import { track } from "../../lib/track";
@@ -20,11 +21,12 @@ const EMPTY = { first: "", last: "", email: "", country: "GB", phone: "", social
 const STEPS = ["What do you need?", "What's your monthly budget?", "Where can I reach you?"];
 const input = "w-full rounded-2xl border bg-paper-2 px-4 py-3.5 text-[17px] text-ink outline-none transition-colors placeholder:text-ink-2/50 focus:border-ink focus:ring-4 focus:ring-orange/25";
 
-function message(needs, budget, d) {
+function message(needs, budget, d, pkg) {
   const code = CODES.find((c) => c[0] === d.country)?.[2] ?? "";
   return [
     `Hi ${profile.name.split(" ")[0]}, I'd like to start a project.`,
     "",
+    ...(pkg ? [`Package: ${pkg.name} (${usd(pkg.price)}/month)`] : []),
     `I need: ${needs.join(", ")}`,
     `Budget: ${budget}`,
     "",
@@ -48,6 +50,7 @@ export default function BookingDialog() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | fallback
   const [trap, setTrap] = useState("");
+  const [pkg, setPkg] = useState(null);
 
   function open() {
     const dlg = ref.current;
@@ -68,6 +71,15 @@ export default function BookingDialog() {
       const t = e.target.closest?.('a[href$="#book"], [data-book]');
       if (!t) return;
       e.preventDefault();
+      // A package card: skip to the details step with everything filled in.
+      const chosen = TEAM_PLANS.find((p) => p.id === t.dataset.bookPackage) ?? null;
+      setPkg(chosen);
+      if (chosen) {
+        setNeeds(chosen.needs);
+        setBudget(chosen.price >= 5000 ? "$5,000+ a month" : "$3,000 – $5,000 a month");
+        setStep(2);
+        setStatus("idle");
+      }
       open();
     };
     document.addEventListener("click", onClick);
@@ -86,6 +98,7 @@ export default function BookingDialog() {
       setStep(0);
       setNeeds([]);
       setBudget("");
+      setPkg(null);
       setD((x) => ({ ...EMPTY, country: x.country }));
       setStatus("idle");
     }
@@ -101,8 +114,8 @@ export default function BookingDialog() {
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
   };
   const toggle = (n) => setNeeds((x) => (x.includes(n) ? x.filter((y) => y !== n) : [...x, n]));
-  const text = () => message(needs, budget, d);
-  const subject = () => `New project: ${needs.join(", ")} · ${budget}`;
+  const text = () => message(needs, budget, d, pkg);
+  const subject = () => (pkg ? `Package request: ${pkg.name} (${usd(pkg.price)}/month)` : `New project: ${needs.join(", ")} · ${budget}`);
 
   function next() {
     if (step === 0 && !needs.length) return setErrors({ step: "Pick at least one." });
@@ -255,6 +268,12 @@ export default function BookingDialog() {
                   ))}
                 </div>
               </fieldset>
+            )}
+
+            {step === 2 && pkg && (
+              <p className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-full bg-orange/20 px-4 py-2 text-[15px] font-semibold text-ink">
+                Package: {pkg.name} · {usd(pkg.price)}/month
+              </p>
             )}
 
             {step === 2 && (

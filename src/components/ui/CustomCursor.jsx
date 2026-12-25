@@ -16,11 +16,10 @@ function useFinePointer() {
   return fine;
 }
 
-// Ink dot + lagging ring. Elements opt into labels with data-cursor="play|view|drag|scrub".
+// Lagging ring around the real cursor (which always stays visible). Elements opt into labels with data-cursor="play|view|drag|scrub".
 export default function CustomCursor() {
   const enabled = useFinePointer();
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
+    const ringRef = useRef(null);
   const [mode, setMode] = useState(null);
   const [hover, setHover] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -29,14 +28,10 @@ export default function CustomCursor() {
     if (!enabled) return undefined;
     document.documentElement.classList.add("has-cursor");
 
-    const dotX = gsap.quickTo(dotRef.current, "x", { duration: 0.08, ease: "power3" });
-    const dotY = gsap.quickTo(dotRef.current, "y", { duration: 0.08, ease: "power3" });
     const ringX = gsap.quickTo(ringRef.current, "x", { duration: 0.45, ease: "power3" });
     const ringY = gsap.quickTo(ringRef.current, "y", { duration: 0.45, ease: "power3" });
 
     function onMove(e) {
-      dotX(e.clientX);
-      dotY(e.clientY);
       ringX(e.clientX);
       ringY(e.clientY);
       setVisible(true);
@@ -72,7 +67,7 @@ export default function CustomCursor() {
       }[mode]
     : hover
       ? "border-orange bg-orange/10"
-      : "border-ink/50 mix-blend-difference";
+      : "border-ink/25";
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[300]" style={{ opacity: visible ? 1 : 0 }}>
@@ -83,11 +78,6 @@ export default function CustomCursor() {
         >
           {label}
         </div>
-      </div>
-      <div ref={dotRef} className="fixed left-0 top-0">
-        <div
-          className={`h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference transition-opacity ${label ? "opacity-0" : ""}`}
-        />
       </div>
     </div>
   );

@@ -781,10 +781,7 @@ html[data-builder="open"] [data-fab] {
 }
 
 /* ── Cursor ───────────────────────────────────────────────── */
-.has-cursor,
-.has-cursor * {
-  cursor: none !important;
-}
+/* The real cursor always shows; the ring in CustomCursor.jsx is decoration only. */
 
 }
 

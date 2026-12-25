@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiCheck, FiSliders } from "react-icons/fi";
 import { sections } from "../../data/content";
-import { EMPTY, INCLUDED, PLANS, PRICE_LIST, PRICES, fromParams, toParams, usd } from "../../data/pricing.ts";
+import { EMPTY, INCLUDED, PLANS, PRICE_LIST, PRICES, TEAM_PLANS, fromParams, toParams, usd } from "../../data/pricing.ts";
 import { useStaggerIn } from "../../hooks/useStaggerIn";
 import { ScrollTrigger } from "../../lib/gsap";
 import { track } from "../../lib/track";
@@ -67,6 +67,55 @@ function PlanCard({ plan, onChoose, onCustomise }) {
   );
 }
 
+function TeamPackages() {
+  return (
+    <div className="mt-14 md:mt-20">
+      <p className="mono-label">
+        <b className="font-bold text-ink">Content team packages</b> · Editing + Instagram + design
+      </p>
+      <h3 className="card-title mt-3 text-[clamp(1.6rem,3vw,2.4rem)]">Your whole content team, one monthly price</h3>
+      <p className="mt-3 max-w-2xl text-lg">For brands that post every day: video editing, Instagram management and design together. Minimum 3 months.</p>
+      <Tray className="mt-6">
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4 xl:gap-5">
+          {TEAM_PLANS.map((plan) => (
+            <li key={plan.id} data-card className="paper-card flex flex-col p-5 md:p-6" aria-labelledby={`team-${plan.id}`}>
+              <h4 id={`team-${plan.id}`} className="card-title text-2xl">
+                {plan.name}
+              </h4>
+              <p className="mt-3">
+                <span className="card-title text-[2.6rem] tabular-nums">{usd(plan.price)}</span>
+                <span className="font-semibold text-ink-2"> /month</span>
+              </p>
+              <ul className="mt-4 flex-1 space-y-2 text-[15px] text-ink">
+                {plan.items.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <FiCheck className="mt-1 shrink-0 text-orange-deep" aria-hidden="true" /> {item}
+                  </li>
+                ))}
+                {INCLUDED.map((item) => (
+                  <li key={item} className="flex gap-2 text-ink-2">
+                    <FiCheck className="mt-1 shrink-0 text-orange-deep" aria-hidden="true" /> {item}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#book"
+                data-book
+                data-book-package={plan.id}
+                onClick={() => track("plan_chosen", { plan: plan.id, price: plan.price })}
+                className="pill pill-orange mt-6 justify-center"
+                aria-label={`Choose the ${plan.name} package`}
+              >
+                Choose this package <FiArrowRight />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Tray>
+    </div>
+  );
+}
+
 export default function Plans() {
   const ref = useRef(null);
   const [builder, setBuilder] = useState(null); // null | { selection, focusDetails, key }
@@ -121,6 +170,8 @@ export default function Plans() {
         <p className="mt-5 text-[15px] text-ink-2">
           Every plan includes {INCLUDED.map((s) => s.toLowerCase()).join(" and ")}. One-off edits start at {usd(PRICES.shortClean)}.
         </p>
+
+        <TeamPackages />
 
         <details className="group mt-6 border-y border-ink/20">
           <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-bold text-ink [&::-webkit-details-marker]:hidden">

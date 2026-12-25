@@ -99,7 +99,7 @@ export const booking = {
     "AI video",
     "Not sure yet",
   ],
-  budgets: ["Under $200 a month", "$200 – $500 a month", "$500 – $1,000 a month", "$1,000 – $2,000 a month", "$2,000+ a month", "One-off project"],
+  budgets: ["Under $200 a month", "$200 – $500 a month", "$500 – $1,000 a month", "$1,000 – $3,000 a month", "$3,000 – $5,000 a month", "$5,000+ a month", "One-off project"],
 };
 
 export const navLinks = [
@@ -953,7 +953,7 @@ export const seoPages = [
     serviceType: "Instagram management",
     faq: [
       { q: "What's in the Instagram growth plan?", a: "Profile set-up, a monthly content plan, edited Reels and designed posts, captions and hashtags, posting on schedule, and a monthly review of what's working." },
-      { q: "How much does Instagram management cost?", a: "It depends on how many posts and Reels you need each month. Tell me your goals and I'll send a monthly quote. Reels editing alone starts at $199 a month with the Starter plan." },
+      { q: "How much does Instagram management cost?", a: "Content team packages with Instagram management start at $3,000 a month (Brand), with Scale at $4,000, Agency at $5,000 and Full team at $8,000. For a smaller setup, tell me your goals and I'll quote. Reels editing alone starts at $199 a month." },
       { q: "Can you guarantee followers?", a: "No, and be careful of anyone who does. I don't buy followers or use bots. Growth comes from consistent, good content, and I report the real numbers every month." },
       { q: "Do I need to film the content?", a: "Yes, you or your team film the footage, and I tell you what to film. I plan, edit, design and post." },
       { q: "Is there a minimum term?", a: "Growth takes time, so plans run for at least 3 months. After that, you can change or stop any time with notice before the next month." },

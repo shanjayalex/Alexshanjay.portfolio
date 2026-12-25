@@ -122,6 +122,41 @@ export function quote(s: Selection): Quote {
 export type PlanId = "starter" | "growth" | "pro" | "custom";
 export type Plan = { id: PlanId; name: string; price: number | null; summary: string; items: string[]; highlight?: boolean; selection: Selection };
 
+// Content team packages: editing + Instagram management + design in one
+// monthly price. Not built from the calculator (Instagram management has no
+// unit price), so they're booked through the "Start a project" popup.
+export type TeamPlan = { id: string; name: string; price: number; items: string[]; needs: string[] };
+export const TEAM_PLANS: TeamPlan[] = [
+  {
+    id: "brand",
+    name: "Brand",
+    price: 3000,
+    items: ["20 premium Reels or Shorts", "4 YouTube videos, up to 10 min", "Instagram management, 1 account", "8 posters or carousels", "4 thumbnails"],
+    needs: ["Video editing", "Instagram management & growth", "Posters & social design"],
+  },
+  {
+    id: "scale",
+    name: "Scale",
+    price: 4000,
+    items: ["30 premium Reels or Shorts", "6 YouTube videos, up to 10 min", "Instagram management, 1 account", "12 posters or carousels", "6 thumbnails"],
+    needs: ["Video editing", "Instagram management & growth", "Posters & social design"],
+  },
+  {
+    id: "agency",
+    name: "Agency",
+    price: 5000,
+    items: ["40 premium Reels or Shorts", "8 YouTube videos, up to 10 min", "Instagram management, 2 accounts", "16 posters or carousels", "8 thumbnails"],
+    needs: ["Video editing", "Instagram management & growth", "Posters & social design"],
+  },
+  {
+    id: "team",
+    name: "Full team",
+    price: 8000,
+    items: ["60 premium Reels or Shorts", "12 YouTube videos, up to 10 min", "Instagram management, 3 accounts", "24 posters or carousels", "12 thumbnails", "Website build or refresh", "Priority delivery"],
+    needs: ["Video editing", "Instagram management & growth", "Posters & social design", "Website"],
+  },
+];
+
 export const PLANS: Plan[] = [
   {
     id: "starter",
