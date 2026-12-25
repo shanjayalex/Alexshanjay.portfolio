@@ -11,6 +11,7 @@ import Hero from "./components/sections/Hero";
 import CreditsBand from "./components/ui/CreditsBand";
 import Work from "./components/sections/Work";
 import Plans from "./components/sections/Plans";
+import TheMath from "./components/sections/TheMath";
 import HowItWorks from "./components/sections/HowItWorks";
 import Reviews from "./components/sections/Reviews";
 import Services from "./components/sections/Services";
@@ -50,6 +51,7 @@ export default function App() {
           <Hero />
           <CreditsBand />
           <Work />
+          <TheMath />
           <Plans />
           <HowItWorks />
           <Services />

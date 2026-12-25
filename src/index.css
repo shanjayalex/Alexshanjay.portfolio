@@ -804,3 +804,71 @@ html[data-builder="open"] [data-fab] {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Booking popup ───────────────────────────────────────── */
+.booking[open] {
+  animation: booking-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes booking-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+.booking-choice {
+  display: flex;
+  min-height: 60px;
+  cursor: pointer;
+  align-items: center;
+  gap: 14px;
+  border-radius: 18px;
+  border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  background: var(--color-paper);
+  padding: 14px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.booking-choice:hover { border-color: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+.booking-choice:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
+.booking-choice:has(input:focus-visible) { outline: 3px solid var(--color-orange); outline-offset: 2px; }
+.booking-box {
+  display: grid;
+  height: 26px;
+  width: 26px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+  color: transparent;
+  transition: all 0.15s;
+}
+.booking-box.is-round { border-radius: 999px; }
+.booking-choice:has(input:checked) .booking-box { border-color: var(--color-orange); background: var(--color-orange); color: var(--color-ink); }
+.booking-go {
+  display: flex;
+  min-height: 64px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 999px;
+  background: var(--color-ink);
+  padding: 8px 8px 8px 28px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-paper-2);
+  box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.45);
+  transition: transform 0.15s;
+}
+.booking-go:hover { transform: translateY(-1px); }
+.booking-go:disabled { opacity: 0.7; }
+.booking-go-icon {
+  display: grid;
+  height: 48px;
+  width: 48px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking[open] { animation: none; }
+}

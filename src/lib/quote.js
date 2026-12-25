@@ -47,7 +47,7 @@ export const formReady = () => Boolean(remote.form?.key);
 
 // Posts to Web3Forms or Formspree. Resolves { ok: true } only when the
 // service confirms it received the message.
-export async function sendForm({ subject, text, details, honeypot }) {
+export async function sendForm({ subject, text, details, honeypot, from = "alexshanjay.live plan builder" }) {
   const { service, key } = remote.form ?? {};
   if (!key) return { ok: false, reason: "not-set-up" };
   const body = {
@@ -70,7 +70,7 @@ export async function sendForm({ subject, text, details, honeypot }) {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...body, access_key: key, from_name: "alexshanjay.live plan builder", replyto: details.email, botcheck: honeypot }),
+      body: JSON.stringify({ ...body, access_key: key, from_name: from, replyto: details.email, botcheck: honeypot }),
     });
     const json = await res.json().catch(() => ({}));
     return res.ok && json.success ? { ok: true } : { ok: false, reason: "rejected" };

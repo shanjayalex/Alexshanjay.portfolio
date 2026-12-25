@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, profile } from "../../data/content";
 import { lockScroll, unlockScroll } from "../../lib/scroll";
+import BookingDialog from "../ui/BookingDialog";
 import MagneticButton from "../ui/MagneticButton";
 import NowChip from "../ui/NowChip";
 import Wordmark from "../ui/Wordmark";
@@ -76,7 +77,7 @@ export default function Nav({ base = "" }) {
           </ul>
 
           <div className="flex items-center gap-2">
-            <MagneticButton href={`${base}#contact`} className="pill pill-orange !hidden min-h-[44px] px-5 text-sm sm:!inline-flex">
+            <MagneticButton href={`${base}#book`} className="pill pill-orange !hidden min-h-[44px] px-5 text-sm sm:!inline-flex">
               Hire me
             </MagneticButton>
             <button
@@ -137,6 +138,7 @@ export default function Nav({ base = "" }) {
           </motion.div>
         )}
       </AnimatePresence>
+      <BookingDialog />
     </>
   );
 }

@@ -76,6 +76,32 @@ export const socials = [
   { label: "Behance", handle: "Alex Shanjay", href: null }, // [EDIT] real Behance profile URL
 ];
 
+// "The math" section: what a content team costs vs one monthly plan.
+export const math = {
+  kicker: "The math",
+  title: "A video editor, a motion designer, a designer and someone to run your Instagram.",
+  // [EDIT] Add a real monthly figure only if you have a source for it, e.g. "$8–12K a month".
+  // While it's null, the section explains the cost in words instead of a number.
+  inHouseCost: null,
+  costWords: "Hiring that team means four salaries, software and someone to manage them.",
+  me: "With me, you get all four in one person and one monthly plan.",
+  team: ["Video editor", "Motion designer", "Graphic designer", "Instagram manager"],
+  tag: "No hiring. No managing.",
+};
+
+// Booking popup ("Start a project"): 3 short steps.
+export const booking = {
+  needs: [
+    "Video editing",
+    "Instagram management & growth",
+    "Posters & social design",
+    "Website",
+    "AI video",
+    "Not sure yet",
+  ],
+  budgets: ["Under $200 a month", "$200 – $500 a month", "$500 – $1,000 a month", "$1,000 – $2,000 a month", "$2,000+ a month", "One-off project"],
+};
+
 export const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Plans", href: "#plans" },
