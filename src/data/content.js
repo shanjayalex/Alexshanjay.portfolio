@@ -133,10 +133,11 @@ export const hero = {
   subline: "Talking-head videos, Reels, YouTube and ads. Edited in Sri Lanka, delivered online. Monthly plans or one-off edits.",
   primary: { label: "Build your plan", href: "#plans" },
   secondary: { label: "Watch the work", href: "#work" },
-  videoId: "sSvYPpXF0Xc",
-  videoTitle: "Talking Head, Kinetic Captions 01",
-  poster: "/images/kinetic-captions-01.webp",
-  poster640: "/images/kinetic-captions-01-640.webp",
+  videoId: "_KcQhhy7jYg",
+  videoTitle: "Main Showreel 2026",
+  videoLabel: "Showreel",
+  poster: "/images/showreel-main.webp",
+  poster640: "/images/showreel-main-640.webp",
   clip: null,
 };
 
@@ -147,6 +148,7 @@ export const hero = {
 export const videos = [
   // First = the featured, full-width card (and Episode 01 in the hero). Best edit goes here.
   // Duration and upload date read from YouTube on 2026-12-23.
+  { id: "_KcQhhy7jYg", title: "Main Showreel 2026", category: "Showreel", label: "Showreel", year: 2026, uploaded: "2026-12-27T09:10:51-08:00", seconds: 23 },
   { id: "sSvYPpXF0Xc", title: "Talking Head, Kinetic Captions 01", category: "Talking head", label: "Client work", year: 2026, featured: true, uploaded: "2026-12-22T11:37:22-08:00", seconds: 131 },
   { id: "9ltcwxqqt4o", title: "Talking Head, Kinetic Captions 02", category: "Talking head", label: "Client work", year: 2026, uploaded: "2026-12-22T11:39:22-08:00", seconds: 131 },
   { id: "p_iU9eUdJz8", title: "3D Text Animation Edit", category: "Motion Graphics", year: 2026, uploaded: "2026-10-25T02:21:21-07:00", seconds: 23 },
@@ -172,6 +174,7 @@ export const videos = [
 ];
 
 export const shorts = [
+  { id: "FvHCbzju5uM", title: "Real Estate Reel — 03", category: "Real Estate", year: 2026, uploaded: "2026-12-27T09:09:25-08:00", seconds: 66 },
   { id: "7GY0YMo1hcY", title: "Breaking Bad — Talking Head Edit", category: "Talking Head", year: 2026, uploaded: "2026-11-17T02:22:22-08:00", seconds: 75 },
   { id: "hFik9pH9eMk", title: "Game of Thrones — Talking Head Edit", category: "Talking Head", year: 2026, uploaded: "2026-11-17T02:30:40-08:00", seconds: 49 },
   { id: "NRxfKfkg7MA", title: "Real Estate Edit — 01", category: "Real Estate", year: 2026, uploaded: "2026-10-12T07:24:15-07:00", seconds: 31 },
@@ -219,6 +222,8 @@ const CI = "Cinematic";
 const DE = "Design";
 
 export const work = [
+  // Main showreel
+  { id: "_KcQhhy7jYg", filters: [CI, MT], did: "Showreel: the best of my edits in 23 seconds" },
   // New client work
   { id: "sSvYPpXF0Xc", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
   { id: "9ltcwxqqt4o", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
@@ -226,15 +231,15 @@ export const work = [
   { id: "k8ilFbrGgGQ", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
   { id: "vpLkwCO7nB8", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
   // Real estate
-  { id: "NRxfKfkg7MA", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
+  { id: "FvHCbzju5uM", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   // Talking head
   { id: "7GY0YMo1hcY", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
   // Typography
   { id: "WlSZxBbZzMw", filters: [MT], did: "Kinetic typography" }, // draft
-  // Cinematic
-  { id: "d6naENjo1Jo", filters: [CI], did: "Cinematic cut, colour grade, sound design" }, // draft
 
   // ── Behind "Show more" ──
+  { id: "d6naENjo1Jo", filters: [CI], did: "Cinematic cut, colour grade, sound design" }, // draft
+  { id: "NRxfKfkg7MA", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   { id: "ewZIMDq8YyI", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   { id: "hFik9pH9eMk", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
   { id: "W0lmjEmC9Aw", filters: [TH, MT], did: "Animated talking head with kinetic captions" },
@@ -253,7 +258,7 @@ export const work = [
   { id: "cweW-gqb8qY", filters: [CI], did: "Cinematic cut and colour" }, // draft
   { id: "9MivAGI4SgQ", filters: [CI], did: "Cinematic cut and colour" }, // draft
   { id: "WOBtJHS2HF4", filters: [CI], did: "Action edit with VFX" },
-  { id: "SAPe_XFSlxg", filters: [CI], did: "Showreel: a glimpse of my work" },
+  { id: "SAPe_XFSlxg", filters: [CI], did: "Earlier showreel: a glimpse of my work" },
   { id: "coconut-island-free-fry", filters: [DE, AD], did: "Story ad design" },
   { id: "coconut-island-october-unpacked", filters: [DE, AD], did: "Campaign poster" },
   { id: "nescafe-gold-collection", filters: [DE, AD], did: "Concept product ad" },
@@ -796,7 +801,7 @@ export const seoPages = [
     ],
     prices: ["shortClean", "shortPremium", "ad", "extraFormat"],
     plan: "starter",
-    work: ["NRxfKfkg7MA", "ewZIMDq8YyI"],
+    work: ["FvHCbzju5uM", "NRxfKfkg7MA", "ewZIMDq8YyI"],
     serviceType: "Real estate video editing",
     faq: [
       { q: "How much does real estate video editing cost?", a: "A property Reel up to 60 seconds is $40 for a clean edit or $60 for a premium edit with animated text and a full grade. A property ad is $90. Monthly plans start at $199. I can quote in your currency." },

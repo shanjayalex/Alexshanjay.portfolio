@@ -25,7 +25,7 @@ function Underline() {
 export default function Hero() {
   const ref = useRef(null);
   const { open } = useLightbox();
-  const rowVideos = videos.slice(0, 3);
+  const rowVideos = videos.filter((v) => v.id !== hero.videoId).slice(0, 3);
   const words = hero.headline.split(" ");
   const last = words.pop();
 
@@ -72,7 +72,7 @@ export default function Hero() {
           </Tray>
           <figcaption className="mono-label mt-3 flex justify-between gap-4">
             <span>
-              <b className="font-bold text-ink">Client work</b> · {hero.videoTitle}
+              <b className="font-bold text-ink">{hero.videoLabel}</b> · {hero.videoTitle}
             </span>
             <span className="hidden sm:inline">16:9</span>
           </figcaption>

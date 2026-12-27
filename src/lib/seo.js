@@ -28,7 +28,7 @@ const isoDuration = (s) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : 
 const didFor = (vid) => work.find((w) => w.id === vid)?.did;
 // Home: only videos a visitor sees without pressing "Show more" (hero, latest
 // edits, first Work cards), so the schema matches the visible page.
-const homeVideoIds = [...new Set([hero.videoId, ...videos.slice(0, 3).map((v) => v.id), ...work.slice(0, WORK_FIRST).map((w) => w.id)])];
+const homeVideoIds = [...new Set([hero.videoId, ...videos.filter((v) => v.id !== hero.videoId).slice(0, 3).map((v) => v.id), ...work.slice(0, WORK_FIRST).map((w) => w.id)])];
 
 function videoObject(v) {
   const did = didFor(v.id);
