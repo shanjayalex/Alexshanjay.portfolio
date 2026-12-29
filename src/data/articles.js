@@ -46,45 +46,6 @@ export const caseStudies = [
     plan: "growth",
   },
   {
-    slug: "case-studies/talking-head-kinetic-captions",
-    kind: "case",
-    nav: "Talking head with kinetic captions",
-    title: "Case Study: Talking-Head Videos with Kinetic Captions | Alex Shanjay",
-    description:
-      "Two talking-head client videos edited with tight pacing, animated kinetic captions and a black-and-white grade. See the edits and what went into them.",
-    headline: "Two talking-head videos with kinetic captions",
-    lead: "A client sent two talking-head recordings, each just over two minutes long. Here is how I edited them to keep people watching, with captions that carry the message even with the sound off.",
-    date: "2026-12-23",
-    facts: [
-      ["Client", "Creator (client work)"],
-      ["Format", "Talking head, 16:9"],
-      ["Length", "2 videos, 2:11 each"],
-      ["Work", "Pacing, kinetic captions, black-and-white grade"],
-      ["Delivered", "December 2026"],
-    ],
-    sections: [
-      {
-        h: "The challenge",
-        p: ["Talking-head videos lose people fast if the pacing drags or the screen stays the same for too long. The edit had to make the words land, without busy effects that pull attention away."],
-      },
-      {
-        h: "What I did",
-        list: [
-          "Cut pauses and repeats so every line moves the video forward.",
-          "Designed animated, kinetic captions with mixed fonts and sizes, so key words stand out.",
-          "Graded both videos in black and white for one clean, consistent look.",
-          "Timed caption animations to the speaker's rhythm.",
-        ],
-      },
-      {
-        h: "Why it works",
-        p: ["The captions do two jobs: they make the video work with sound off, and they give the eye something new every few seconds, which keeps people watching a single speaker for over two minutes."],
-      },
-    ],
-    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o"],
-    plan: "growth",
-  },
-  {
     slug: "case-studies/chroma-global",
     kind: "case",
     nav: "Chroma Global",
@@ -174,7 +135,7 @@ export const posts = [
         p: ["You can also build your own plan on my site and see the estimate straight away."],
       },
     ],
-    work: ["sSvYPpXF0Xc", "k8ilFbrGgGQ"],
+    work: ["W0lmjEmC9Aw", "k8ilFbrGgGQ"],
     plan: "starter",
   },
   {
@@ -227,7 +188,7 @@ export const posts = [
         p: ["Before committing to a monthly plan, start with a single video. You'll see how the editor communicates, how they handle feedback and whether the style fits. If it works, move to a plan so your content stays consistent."],
       },
     ],
-    work: ["sSvYPpXF0Xc", "7GY0YMo1hcY"],
+    work: ["W0lmjEmC9Aw", "7GY0YMo1hcY"],
     plan: "starter",
   },
   {
@@ -283,7 +244,7 @@ export const articleIndexes = [
     of: "case",
     nav: "Case studies",
     title: "Case Studies: Video Editing Projects | Alex Shanjay",
-    description: "Real video editing projects by Alex Shanjay: social video for a UK restaurant brand, talking-head videos with kinetic captions, and brand promos.",
+    description: "Real video editing projects by Alex Shanjay: social video for a UK restaurant brand and promo videos for food and restaurant brands.",
     headline: "Case studies",
     lead: "Real projects: what the client needed, what I did, and the finished edits.",
   },

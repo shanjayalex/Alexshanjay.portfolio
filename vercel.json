@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/case-studies/talking-head-kinetic-captions/", "destination": "/case-studies/", "permanent": true }
+  ]
 }

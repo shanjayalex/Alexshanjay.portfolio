@@ -149,8 +149,6 @@ export const videos = [
   // First = the featured, full-width card (and Episode 01 in the hero). Best edit goes here.
   // Duration and upload date read from YouTube on 2026-12-23.
   { id: "_KcQhhy7jYg", title: "Main Showreel 2026", category: "Showreel", label: "Showreel", year: 2026, uploaded: "2026-12-27T09:10:51-08:00", seconds: 23 },
-  { id: "sSvYPpXF0Xc", title: "Talking Head, Kinetic Captions 01", category: "Talking head", label: "Client work", year: 2026, featured: true, uploaded: "2026-12-22T11:37:22-08:00", seconds: 131 },
-  { id: "9ltcwxqqt4o", title: "Talking Head, Kinetic Captions 02", category: "Talking head", label: "Client work", year: 2026, uploaded: "2026-12-22T11:39:22-08:00", seconds: 131 },
   { id: "p_iU9eUdJz8", title: "3D Text Animation Edit", category: "Motion Graphics", year: 2026, uploaded: "2026-10-25T02:21:21-07:00", seconds: 23 },
   { id: "W0lmjEmC9Aw", title: "Recent Work — 01", category: "Recent Work", year: 2026, uploaded: "2026-12-10T05:05:49-08:00", seconds: 21 },
   { id: "Ekpb0qtH9YU", title: "Recent Work — 02", category: "Recent Work", year: 2026, uploaded: "2026-12-10T05:05:42-08:00", seconds: 16 },
@@ -224,9 +222,6 @@ const DE = "Design";
 export const work = [
   // Main showreel
   { id: "_KcQhhy7jYg", filters: [CI, MT], did: "Showreel: the best of my edits in 23 seconds" },
-  // New client work
-  { id: "sSvYPpXF0Xc", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
-  { id: "9ltcwxqqt4o", filters: [TH], did: "Pacing, animated captions, black-and-white grade" },
   // Product ads
   { id: "k8ilFbrGgGQ", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
   { id: "vpLkwCO7nB8", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
@@ -234,15 +229,17 @@ export const work = [
   { id: "FvHCbzju5uM", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   // Talking head
   { id: "7GY0YMo1hcY", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
+  // Talking head with kinetic captions
+  { id: "W0lmjEmC9Aw", filters: [TH, MT], did: "Animated talking head with kinetic captions" },
   // Typography
   { id: "WlSZxBbZzMw", filters: [MT], did: "Kinetic typography" }, // draft
+  // Cinematic
+  { id: "d6naENjo1Jo", filters: [CI], did: "Cinematic cut, colour grade, sound design" }, // draft
 
   // ── Behind "Show more" ──
-  { id: "d6naENjo1Jo", filters: [CI], did: "Cinematic cut, colour grade, sound design" }, // draft
   { id: "NRxfKfkg7MA", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   { id: "ewZIMDq8YyI", filters: [RS, RE], did: "Property walk-through: pacing, text, music" }, // draft
   { id: "hFik9pH9eMk", filters: [RS, TH], did: "Talking-head edit: cuts, captions, B-roll" }, // draft
-  { id: "W0lmjEmC9Aw", filters: [TH, MT], did: "Animated talking head with kinetic captions" },
   { id: "FE2bpUpP7DA", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
   { id: "wvOW2gVi9sk", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
   { id: "DbFmiYm_jmk", filters: [RS, AD], did: "Product ad: cut, on-screen text, music" }, // draft
@@ -705,7 +702,7 @@ export const seoPages = [
     ],
     prices: ["shortClean", "shortPremium", "youtube", "thumbnail", "extraRevision"],
     plan: "growth",
-    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "7GY0YMo1hcY"],
+    work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "7GY0YMo1hcY"],
     serviceType: "Monthly video editing",
     faq: [
       { q: "How do monthly editing plans work?", a: "You choose a plan with a set number of videos per month. You send footage when it's ready, and I deliver each video in 5–7 working days with 2 revision rounds included." },
@@ -737,7 +734,7 @@ export const seoPages = [
     ],
     prices: ["shortClean", "shortPremium", "youtube", "youtubeExtra", "extraFormat"],
     plan: "starter",
-    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "W0lmjEmC9Aw", "7GY0YMo1hcY", "hFik9pH9eMk"],
+    work: ["W0lmjEmC9Aw", "7GY0YMo1hcY", "hFik9pH9eMk"],
     serviceType: "Talking-head video editing",
     faq: [
       { q: "What is talking-head video editing?", a: "Editing videos where a person speaks to the camera: cutting pauses and mistakes, adding captions, B-roll, music and sound, and shaping the video so viewers keep watching." },
@@ -769,7 +766,7 @@ export const seoPages = [
     ],
     prices: ["youtube", "youtubeExtra", "thumbnail", "shortPremium", "extraRevision"],
     plan: "pro",
-    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "4RAcnMVzvyg", "dRpsjFcXw-g"],
+    work: ["4RAcnMVzvyg", "dRpsjFcXw-g"],
     serviceType: "YouTube video editing",
     faq: [
       { q: "How much does YouTube video editing cost?", a: "$150 for up to 10 finished minutes, plus $40 for each extra 5 minutes. A thumbnail is $15. I can quote in your currency." },
@@ -863,7 +860,7 @@ export const seoPages = [
     ],
     prices: ["youtube", "youtubeExtra", "shortClean", "shortPremium"],
     plan: "pro",
-    work: ["sSvYPpXF0Xc", "9ltcwxqqt4o", "7GY0YMo1hcY", "hFik9pH9eMk"],
+    work: ["7GY0YMo1hcY", "hFik9pH9eMk"],
     serviceType: "Podcast video editing",
     faq: [
       { q: "How much does podcast video editing cost?", a: "Episodes are priced by finished length: $150 for up to 10 minutes, plus $40 for each extra 5 minutes. A 60-minute episode is $550. Short clips are $40 (clean) or $60 (premium). I can quote in your currency." },
@@ -892,7 +889,7 @@ export const seoPages = [
       { title: "Posting on schedule", text: "Content goes out on the agreed days, so your feed never goes quiet." },
       { title: "Review and adjust", text: "A look at what worked each month, and a better plan for the next one." },
     ],
-    work: ["sSvYPpXF0Xc", "k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "coconut-island-free-fry", "coconut-island-october-unpacked"],
+    work: ["k8ilFbrGgGQ", "vpLkwCO7nB8", "NRxfKfkg7MA", "coconut-island-free-fry", "coconut-island-october-unpacked"],
     serviceType: "Social media management",
     faq: [
       { q: "What's included in social media management?", a: "A monthly content plan, editing of your Reels, Shorts and posts, and posting on an agreed schedule, with a short review each month." },
